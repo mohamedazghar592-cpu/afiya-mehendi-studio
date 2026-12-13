@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Afiya Mehendi Design Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Afiya Mehendi Design Studio — Master Dashboard</title>
 <style>
 :root{
   --green:#103d32;
@@ -17,359 +17,725 @@
   --henna:#5a281e;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif}
-header{height:68px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px;box-shadow:0 3px 15px #0002;position:sticky;top:0;z-index:20;gap:10px}
-.brand{display:flex;gap:12px;align-items:center;font-weight:850;letter-spacing:.5px}
-.logo{height:40px;width:40px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:22px;flex-shrink:0}
-.brand small{display:block;color:#e3d1a8;font-size:10px;letter-spacing:2px;font-weight:500;margin-top:2px}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 14px;font-weight:650;transition:.18s}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{height:64px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;box-shadow:0 3px 15px #0002;position:sticky;top:0;z-index:30;gap:10px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:850;letter-spacing:.4px;font-size:14px}
+.logo{height:38px;width:38px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:20px;flex-shrink:0}
+.brand small{display:block;color:#e3d1a8;font-size:9.5px;letter-spacing:1.6px;font-weight:500;margin-top:2px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 13px;font-weight:650;transition:.18s}
 button:hover{border-color:var(--gold)}
 .gold{background:var(--gold);border-color:var(--gold);color:#182f27}
 .gold:hover{background:#d4b16e}
 .dark{background:var(--green);border-color:var(--green);color:#fff}
 .dark:hover{background:var(--green2)}
 
-main{max-width:1360px;margin:20px auto;padding:0 16px}
-.hero{background:linear-gradient(120deg,#103d32,#1e5947);color:#fff;padding:22px 24px;border-radius:17px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:15px}
-.hero h1{margin:0;font-family:Georgia,serif;font-size:clamp(22px,3vw,31px);font-weight:500}
-.hero p{margin:6px 0 0;color:#e7ddc9;font-size:13px}
-.hero .orn{font-size:38px;color:var(--gold)}
+main{max-width:1360px;width:100%;margin:14px auto;padding:0 12px;flex:1}
 
-/* Dashboard Hub: Two Main Picture Containers */
-.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
-.hub-card{background:#fff;border:2px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column;box-shadow:0 6px 20px #0001}
-.hub-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 12px 28px #0002}
-.hub-media{height:255px;background:linear-gradient(145deg,#f3eadb,#e4d1b4);position:relative;display:flex;align-items:center;justify-content:center;padding:10px;border-bottom:1px solid var(--line);width:100%}
-.hub-media svg{width:100%;height:100%;max-height:230px;display:block}
-.hub-tag{position:absolute;top:12px;left:12px;background:var(--green);color:#f2d68e;font-size:10px;font-weight:800;letter-spacing:1.1px;padding:4px 10px;border-radius:20px}
-.hub-tag.album-badge{background:#6c281d;border:1px solid var(--gold)}
-.hub-body{padding:16px 18px;display:flex;flex-direction:column;gap:6px;width:100%}
-.hub-body strong{font-family:Georgia,serif;font-size:19px;font-weight:500;color:var(--green)}
-.hub-body span{font-size:12.5px;color:var(--muted);line-height:1.45}
-.hub-body small{font-size:12px;color:var(--rose);font-weight:750;margin-top:4px}
+/* =========================================================
+   HOME DASHBOARD: LEFT & RIGHT SIDE-BY-SIDE CONTAINERS ON MOBILE
+   ========================================================= */
+.hero{background:linear-gradient(120deg,#103d32,#1e5947);color:#fff;padding:18px 18px;border-radius:16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hero h1{margin:0;font-family:Georgia,serif;font-size:clamp(19px,4vw,29px);font-weight:500}
+.hero p{margin:5px 0 0;color:#e7ddc9;font-size:12px;line-height:1.4}
+.hero .orn{font-size:32px;color:var(--gold);flex-shrink:0}
 
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.section-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.section-head h2{font-size:16px;margin:0;color:var(--green)}
+.dual-dashboard-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  align-items:stretch;
+}
+
+.dash-box{
+  background:#fff;
+  border:2px solid var(--line);
+  border-radius:18px;
+  padding:16px 12px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 8px 22px #0001;
+  position:relative;
+  overflow:hidden;
+}
+.dash-box:hover{border-color:var(--gold);transform:translateY(-2px)}
+.dash-box.left-box{background:linear-gradient(180deg,#fffdf9 0%,#f8f1e4 100%)}
+.dash-box.right-box{background:linear-gradient(180deg,#f7fbf9 0%,#ebf4f0 100%);border-color:#cfe0d9}
+.dash-box.right-box:hover{border-color:var(--gold)}
+
+.dash-pill{
+  font-size:9.5px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  padding:4px 9px;
+  border-radius:20px;
+  margin-bottom:10px;
+}
+.left-box .dash-pill{background:#7c3f3718;color:var(--rose);border:1px solid #7c3f3733}
+.right-box .dash-pill{background:#103d3218;color:var(--green);border:1px solid #103d3233}
+
+.dash-emblem{
+  width:64px;
+  height:64px;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  font-size:32px;
+  margin:4px auto 10px;
+  box-shadow:0 6px 16px #0001;
+}
+.left-box .dash-emblem{background:var(--green);color:var(--gold);border:2px solid var(--gold)}
+.right-box .dash-emblem{background:var(--rose);color:#f9e8c4;border:2px solid var(--gold)}
+
+.dash-box h2{
+  margin:0 0 6px;
+  font-family:Georgia,serif;
+  font-size:clamp(15px,3.6vw,21px);
+  color:var(--green);
+  line-height:1.25;
+}
+.dash-box p{
+  margin:0 0 12px;
+  font-size:clamp(11px,2.7vw,13px);
+  color:var(--muted);
+  line-height:1.4;
+}
+.dash-stats{
+  width:100%;
+  background:#ffffffcc;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:7px 6px;
+  font-size:10.5px;
+  font-weight:700;
+  color:var(--ink);
+  margin-bottom:12px;
+}
+.dash-action{
+  width:100%;
+  padding:10px 8px;
+  font-size:12px;
+  font-weight:750;
+  border-radius:11px;
+}
+
+/* =========================================================
+   MODULE 1: PART-BY-PART TRAINER (FROM INDEX.HTML)
+   ========================================================= */
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.section-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.section-head h2{font-size:15.5px;margin:0}
 .section-head small{color:var(--muted)}
-.style-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:16px}
-.style-card{min-height:118px;text-align:center;background:#fbf8f2;border:1px solid var(--line);border-radius:13px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.style-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:14px}
+.style-card{min-height:110px;text-align:center;background:#fbf8f2;border:1px solid var(--line);border-radius:13px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .style-card:hover{background:#fff9ed;border-color:var(--gold);transform:translateY(-2px)}
-.style-card .symbol{font-size:29px;color:var(--rose)}
-.style-card strong{font-size:13.5px}
-.style-card small{font-size:10.5px;color:var(--muted)}
+.style-card .symbol{font-size:27px;color:var(--rose)}
+.style-card strong{font-size:13px}
+.style-card small{font-size:10px;color:var(--muted)}
 
-#collection{display:none}
-.collection-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;flex-wrap:wrap}
-.collection-title h2{margin:0;font-family:Georgia,serif;font-size:25px;font-weight:500;color:var(--green)}
-.category-row{background:#fff;border:1px solid var(--line);border-radius:15px;margin:14px 0;overflow:hidden}
-.row-head{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;border-bottom:1px solid var(--line);background:#fcfaf6;gap:8px}
-.row-head strong{font-size:15px;color:var(--green)}
-.row-head small{color:var(--muted);font-size:11.5px;margin-left:6px}
-.row-controls{display:flex;gap:6px;flex-shrink:0}
-.row-controls button{padding:5px 11px;font-size:14px}
-.rail-wrap{padding:12px}
-.design-rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/4);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--gold) #f2eee7;padding-bottom:8px;-webkit-overflow-scrolling:touch}
-.design-card{scroll-snap-align:start;min-width:0;border:1px solid var(--line);border-radius:12px;background:#fcfaf6;padding:9px;text-align:center;display:flex;flex-direction:column;align-items:center;position:relative}
+.collection-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.collection-title h2{margin:0;font-family:Georgia,serif;font-size:22px;font-weight:500;color:var(--green)}
+.category-row{background:#fff;border:1px solid var(--line);border-radius:15px;margin:12px 0;overflow:hidden}
+.row-head{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--line);background:#fcfaf6}
+.row-head strong{font-size:14px;color:var(--green)}
+.row-head small{color:var(--muted);font-size:11px;margin-left:5px}
+.row-controls{display:flex;gap:6px}
+.row-controls button{padding:5px 10px;font-size:13px}
+.rail-wrap{padding:11px}
+.design-rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/4);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--gold) #f2eee7;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.design-card{scroll-snap-align:start;min-width:0;border:1px solid var(--line);border-radius:12px;background:#fcfaf6;padding:8px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .design-card:hover{border-color:var(--gold);background:#fffaf0;transform:translateY(-2px)}
-.design-art{width:100%;height:115px;border-radius:9px;background:#f5efe5;display:grid;place-items:center;margin-bottom:8px;padding:4px}
+.design-art{width:100%;height:110px;border-radius:9px;background:#f5efe5;display:grid;place-items:center;margin-bottom:7px;padding:4px}
 .design-art svg{width:100%;height:100%}
 .design-card strong{display:block;width:100%;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
 .design-card small{font-size:10px;color:var(--rose);margin-top:2px;font-weight:600}
 
-#lesson{display:none}
-.lesson-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.lesson-top h2{margin:0;font-family:Georgia,serif;color:var(--green);font-size:24px;font-weight:500}
+.lesson-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.lesson-top h2{margin:0;font-family:Georgia,serif;color:var(--green);font-size:21px;font-weight:500}
 .simple-studio{max-width:860px;margin:0 auto;background:#fff;border:2px solid var(--gold);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px #0001}
-.board-header{background:var(--green);color:#f2d68e;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:14px;flex-wrap:wrap}
-.step-badge{background:#ffffff1a;border:1px solid #f2d68e55;padding:4px 11px;border-radius:20px;font-size:12px;color:#fff}
-.paper{height:min(62vh,500px);min-height:340px;position:relative;background-color:#fffefa;background-image:radial-gradient(#dfd7c8 1px,transparent 1px);background-size:22px 22px;display:grid;place-items:center;overflow:hidden;padding-right:54px}
-.paper svg{width:100%;height:100%;max-width:640px}
-.board-tip{margin:12px 14px 0;background:#2a1715;color:#f2d68e;border-radius:12px;padding:11px 15px;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.simple-controls{padding:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:#fbf8f2;margin-top:12px;border-top:1px solid var(--line)}
-.btn-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.board-header{background:var(--green);color:#f2d68e;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:13px;flex-wrap:wrap}
+.step-badge{background:#ffffff1a;border:1px solid #f2d68e55;padding:4px 10px;border-radius:20px;font-size:11.5px;color:#fff}
+.paper{height:min(58vh,470px);min-height:330px;position:relative;background-color:#fffefa;background-image:radial-gradient(#dfd7c8 1px,transparent 1px);background-size:22px 22px;display:grid;place-items:center;overflow:hidden;padding-right:52px}
+.paper svg{width:100%;height:100%;max-width:620px}
+.board-tip{margin:11px 12px 0;background:#2a1715;color:#f2d68e;border-radius:12px;padding:10px 13px;font-size:12.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.simple-controls{padding:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#fbf8f2;margin-top:11px;border-top:1px solid var(--line)}
+.btn-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
-.vertical-speed-rail{position:absolute;right:12px;top:16px;bottom:16px;width:44px;background:#103d32f2;border:1.5px solid var(--gold);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0;z-index:8;box-shadow:0 4px 14px #0003}
+/* Right Side Straight Vertical Speed Bar in Animation Panel */
+.vertical-speed-rail{position:absolute;right:10px;top:14px;bottom:14px;width:40px;background:#103d32f2;border:1.5px solid var(--gold);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9px 0;z-index:8;box-shadow:0 4px 14px #0003}
 .v-speed-title{font-size:8px;font-weight:850;color:#f2d68e;letter-spacing:.7px;text-transform:uppercase}
 .v-slider-wrap{flex:1;display:flex;align-items:center;justify-content:center;width:100%}
-.v-slider{-webkit-appearance:none;appearance:none;width:185px;height:28px;background:transparent;transform:rotate(-90deg);cursor:pointer;touch-action:none}
+.v-slider{
+  -webkit-appearance:none;
+  appearance:none;
+  width:175px;
+  height:26px;
+  background:transparent;
+  transform:rotate(-90deg);
+  cursor:pointer;
+  touch-action:none;
+}
 .v-slider::-webkit-slider-runnable-track{height:5px;background:#f2d68e55;border-radius:4px}
-.v-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:var(--gold);border:2px solid #fff;margin-top:-7.5px;box-shadow:0 2px 6px #0005}
+.v-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:19px;height:19px;border-radius:50%;background:var(--gold);border:2px solid #fff;margin-top:-7px;box-shadow:0 2px 6px #0005}
 .v-slider::-moz-range-track{height:5px;background:#f2d68e55;border-radius:4px}
-.v-slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--gold);border:2px solid #fff}
-.v-speed-val{font-size:10px;font-weight:850;color:#fff;background:#7c3f37;padding:2px 6px;border-radius:8px}
-.music-pill{background:#ffffff1a;border:1px solid #f2d68e88;color:#f2d68e;padding:5px 11px;border-radius:20px;font-size:11.5px;font-weight:750}
+.v-slider::-moz-range-thumb{width:19px;height:19px;border-radius:50%;background:var(--gold);border:2px solid #fff}
+.v-speed-val{font-size:9.5px;font-weight:850;color:#fff;background:#7c3f37;padding:2px 5px;border-radius:8px}
+.music-pill{background:#ffffff1a;border:1px solid #f2d68e88;color:#f2d68e;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:750}
 .music-pill.muted{opacity:0.65}
 
-/* Scoped Full-Hand & Dulhan Album Styles */
-#hubAlbumContainer{display:none}
-#hubAlbumContainer .design-card{text-align:left;align-items:stretch}
-#hubAlbumContainer .design-card.is-dulhan{border:2px solid var(--gold);background:linear-gradient(180deg,#fffdf8,#fcf5e6)}
-#hubAlbumContainer .dulhan-tag{position:absolute;top:11px;right:11px;z-index:2;background:#6c281d;color:#f2d68e;border:1px solid var(--gold);font-size:8px;font-weight:800;padding:2px 6px;border-radius:12px}
-#hubAlbumContainer .split-art{display:grid;grid-template-columns:1fr 1fr;height:162px;border-radius:9px;background:#efe6d7;overflow:hidden;margin-bottom:7px;border:1px solid var(--line)}
-#hubAlbumContainer .split-half{position:relative;display:flex;align-items:center;justify-content:center;padding:3px}
-#hubAlbumContainer .split-half:first-child{border-right:1px dashed #c9a45e99}
-#hubAlbumContainer .split-half img,#hubAlbumContainer .split-half svg{width:100%;height:100%;object-fit:contain;display:block}
-#hubAlbumContainer .mini-label{position:absolute;bottom:4px;left:4px;background:#103d32dd;color:#f2d68e;font-size:8px;font-weight:700;padding:1.5px 5px;border-radius:4px}
-#hubAlbumContainer .mini-label.bp{background:#2b2925dd;color:#fff}
-#hubAlbumContainer .design-card strong{font-size:12px;color:var(--green)}
-#hubAlbumContainer .design-card.is-dulhan strong{color:#6c281d}
-#hubAlbumContainer #alb_studioView{display:none}
-#hubAlbumContainer .studio-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-#hubAlbumContainer .studio-top h2{margin:0;font-family:Georgia,serif;color:var(--green);font-size:21px;font-weight:500}
-#hubAlbumContainer .digital-board{max-width:980px;margin:0 auto;background:#fff;border:2px solid var(--gold);border-radius:18px;overflow:hidden;box-shadow:0 12px 32px #0001}
-#hubAlbumContainer .board-header{background:var(--green);color:#f2d68e;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:13px;flex-wrap:wrap}
-#hubAlbumContainer .mode-tabs{display:flex;gap:6px;background:#ffffff18;padding:4px;border-radius:10px}
-#hubAlbumContainer .mode-tabs button{padding:6px 12px;font-size:11.5px;border:none;background:transparent;color:#e7ddc9;border-radius:7px}
-#hubAlbumContainer .mode-tabs button.active{background:var(--gold);color:#182f27;font-weight:800}
-#hubAlbumContainer .stage-wrap{height:min(66vh,540px);min-height:410px;position:relative;background-color:#fffefa;background-image:linear-gradient(#ece5d8 1px,transparent 1px),linear-gradient(90deg,#ece5d8 1px,transparent 1px);background-size:24px 24px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:12px}
-#hubAlbumContainer .hud-top-left{position:absolute;top:10px;left:10px;z-index:6;pointer-events:none}
-#hubAlbumContainer .hud-chip{background:#2a1715eb;color:#f2d68e;border:1px solid #c9a45e88;padding:4px 10px;border-radius:8px;font-size:10.5px;font-weight:750}
-#hubAlbumContainer .hud-top-right{position:absolute;top:10px;right:10px;z-index:6}
-#hubAlbumContainer .single-ai-box{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,#fbf3e6 0%,#e6d2b3 78%,#d5bc96 100%);border-radius:12px;overflow:hidden}
-#hubAlbumContainer .single-ai-box img{width:100%;height:100%;object-fit:contain;display:block;padding:6px}
-#hubAlbumContainer .single-svg-box{width:100%;height:100%;display:none;align-items:center;justify-content:center}
-#hubAlbumContainer .single-svg-box svg{width:100%;height:100%;max-width:440px;max-height:100%;display:block}
-#hubAlbumContainer .simple-controls{padding:11px 12px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;background:#fbf8f2;margin-top:10px;border-top:1px solid var(--line)}
-#hubAlbumContainer .simple-controls button{padding:11px 10px;font-size:12.5px}
+/* =========================================================
+   MODULE 2: 24 FULL-HAND ALBUM (FROM ALBUM.HTML)
+   ========================================================= */
+.filter-bar{display:flex;gap:7px;flex-wrap:wrap;padding:11px 14px;background:#fbf8f2;border-bottom:1px solid var(--line)}
+.filter-pill{padding:6px 12px;border-radius:22px;font-size:11.5px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.filter-pill.active{background:var(--green);color:#f2d68e;border-color:var(--green)}
+.meta-pill{background:#fbf8f2;border:1px solid var(--line);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:650;color:var(--rose)}
 
-footer{text-align:center;color:#948b7d;font-size:11px;padding:22px}
+.album-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:14px}
+.album-card{background:#fcfaf6;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column}
+.album-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 24px #0001}
+.album-visual-split{display:grid;grid-template-columns:1fr 1fr;height:205px;border-bottom:1px solid var(--line);position:relative;background:#efe6d7}
+.visual-half{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:4px}
+.visual-half:first-child{border-right:1.5px dashed #c9a45e88}
+.visual-half img,.visual-half svg{width:100%;height:100%;object-fit:contain;display:block}
+.half-tag{position:absolute;bottom:5px;left:5px;background:#103d32dd;color:#f2d68e;font-size:8px;font-weight:750;padding:2px 6px;border-radius:5px}
+.half-tag.bp{background:#2b2925dd;color:#fff}
+.album-badge{position:absolute;top:7px;left:7px;z-index:2;background:var(--green);color:#f2d68e;font-size:9px;font-weight:800;letter-spacing:.7px;padding:3px 8px;border-radius:20px;box-shadow:0 2px 8px #0003}
+.album-body{padding:11px 12px;display:flex;flex-direction:column;gap:4px}
+.album-body strong{font-size:13px;color:var(--green);line-height:1.3}
+.album-body span{font-size:11px;color:var(--muted);line-height:1.35}
+.album-body small{font-size:10px;color:var(--rose);font-weight:750;margin-top:2px}
 
-@media(max-width:900px){.style-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:680px){
-  .hub-grid{grid-template-columns:1fr}
-  .hub-media{height:215px}
+.digital-board{max-width:960px;margin:0 auto;background:#fff;border:2px solid var(--gold);border-radius:18px;overflow:hidden;box-shadow:0 12px 32px #0001}
+.mode-tabs{display:flex;gap:5px;background:#ffffff18;padding:4px;border-radius:10px}
+.mode-tabs button{padding:5px 10px;font-size:11px;border:none;background:transparent;color:#e7ddc9;border-radius:7px}
+.mode-tabs button.active{background:var(--gold);color:#182f27;font-weight:800}
+
+.stage-wrap{height:min(64vh,530px);min-height:400px;position:relative;background-color:#fffefa;background-image:linear-gradient(#ece5d8 1px,transparent 1px),linear-gradient(90deg,#ece5d8 1px,transparent 1px);background-size:26px 26px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:10px}
+.stage-wrap svg{width:100%;height:100%;max-width:420px;max-height:100%;display:block}
+.hud-top-left{position:absolute;top:10px;left:10px;z-index:5;display:flex;flex-direction:column;gap:5px;pointer-events:none}
+.hud-chip{background:#103d32eb;color:#f2d68e;border:1px solid #c9a45e66;padding:4px 9px;border-radius:8px;font-size:10.5px;font-weight:700}
+.hud-chip.zone{background:#2a1715eb;color:#fff;border-color:#c9a45e}
+.hud-top-right{position:absolute;top:10px;right:10px;z-index:5;display:flex;flex-direction:column;gap:5px;align-items:flex-end;pointer-events:none}
+.hud-spec{background:#ffffffeb;color:var(--green);border:1px solid var(--line);padding:4px 9px;border-radius:20px;font-size:10px;font-weight:700}
+
+.showcase-box{width:100%;height:100%;display:none;position:relative;align-items:center;justify-content:center;background:radial-gradient(circle at center,#fbf3e6 0%,#e6d2b3 75%,#d5bc96 100%);border-radius:12px;overflow:hidden}
+.showcase-box img{width:100%;height:100%;object-fit:contain;display:block;padding:8px}
+.showcase-banner{position:absolute;bottom:10px;left:10px;right:10px;background:#103d32eb;color:#f2d68e;padding:8px 12px;border-radius:10px;font-size:11.5px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+
+.speed-box{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:11px;font-size:12.5px;font-weight:650}
+.speed-box input[type=range]{width:120px;accent-color:var(--green);cursor:pointer}
+.speed-sub{font-size:9.5px;color:var(--muted);font-weight:500}
+
+.view-section{display:none}
+footer{text-align:center;color:#948b7d;font-size:11px;padding:18px 12px}
+
+@media(max-width:1080px){
+  .album-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .style-grid{grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:560px){
-  header{height:60px;padding:0 12px}.brand{font-size:13px}.logo{width:34px;height:34px;font-size:18px}.hero{padding:16px}.hero .orn{font-size:28px}
-  .style-grid{grid-template-columns:repeat(2,1fr);gap:9px;padding:12px}.style-card{min-height:102px}
-  .design-rail{grid-auto-columns:calc((100% - 20px)/2.4)}.design-art{height:98px}
-  .collection-title h2,.lesson-top h2{font-size:20px}.paper{height:370px;padding-right:46px}
-  .vertical-speed-rail{right:7px;width:36px;top:12px;bottom:12px}.v-slider{width:175px}
-  .simple-controls{flex-direction:column;align-items:stretch}.btn-group{display:grid;grid-template-columns:1fr 1fr}.btn-group .gold{grid-column:span 2}
-  #hubAlbumContainer .design-rail{grid-auto-columns:calc((100% - 14px)/1.45)}
-  #hubAlbumContainer .split-art{height:152px}
-  #hubAlbumContainer .stage-wrap{height:445px;padding:8px}
-  #hubAlbumContainer .simple-controls{grid-template-columns:1fr 1fr}
-  #hubAlbumContainer .simple-controls .learn-btn{grid-column:span 2}
+  header{height:58px;padding:0 10px}
+  .brand{font-size:12px;gap:8px}
+  .logo{width:32px;height:32px;font-size:16px}
+  .hero{padding:14px}
+  .hero .orn{font-size:24px}
+  /* Keep Left & Right Containers Side-by-Side on Mobile! */
+  .dual-dashboard-grid{grid-template-columns:1fr 1fr;gap:9px}
+  .dash-box{padding:13px 9px;border-radius:15px}
+  .dash-emblem{width:52px;height:52px;font-size:26px;border-radius:14px}
+  .dash-box h2{font-size:14.5px}
+  .dash-box p{font-size:10.5px;margin-bottom:9px}
+  .dash-stats{font-size:9.5px;padding:5px 4px;margin-bottom:9px}
+  .dash-action{font-size:11px;padding:8px 6px}
+
+  .style-grid{grid-template-columns:repeat(2,1fr);gap:8px;padding:10px}
+  .style-card{min-height:96px}
+  .design-rail{grid-auto-columns:calc((100% - 20px)/2.4)}
+  .design-art{height:94px}
+  .paper{height:355px;padding-right:44px}
+  .vertical-speed-rail{right:6px;width:35px;top:10px;bottom:10px}
+  .v-slider{width:165px}
+  .album-grid{grid-template-columns:1fr;padding:10px}
+  .stage-wrap{height:430px;padding:8px}
+  .hud-top-right{display:none}
+  .simple-controls{flex-direction:column;align-items:stretch}
+  .speed-box{justify-content:space-between}
+  .btn-group{display:grid;grid-template-columns:1fr 1fr}
+  .btn-group .gold{grid-column:span 2}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">
+  <div class="brand" id="brandHomeBtn" style="cursor:pointer">
     <div class="logo">❀</div>
-    <div>AFIYA MEHENDI DESIGN STUDIO<small>LEARN · FULL-HAND ALBUM · HARMONIUM STUDIO</small></div>
+    <div>AFIYA MEHENDI STUDIO<small>PART TRAINER · FULL-HAND ALBUM</small></div>
   </div>
-  <button class="gold" id="hubHeaderBack" style="display:none">← Return to Last Page</button>
+  <button class="gold" id="headerBack" style="display:none">← Back</button>
 </header>
 
 <main>
-  <!-- DASHBOARD TITLE -->
-  <div class="hero" id="hubHero">
-    <div>
-      <h1>Afiya Mehendi Design Studio</h1>
-      <p>Select a container below: Bridal & Full-Hand Album or Regional Style & Motif Studio.</p>
+  <!-- =========================================================
+       VIEW 0: MASTER DASHBOARD (LEFT & RIGHT CONTAINERS ON MOBILE)
+       ========================================================= -->
+  <section id="dashboardView" class="view-section" style="display:block">
+    <div class="hero">
+      <div>
+        <h1>Afiya Mehendi Design Studio</h1>
+        <p>Select a studio mode below — learn individual hand sections step by step or explore 24 complete bridal & regional full-hand designs.</p>
+      </div>
+      <div class="orn">✿ ❧</div>
     </div>
-    <div class="orn">✿ ❧</div>
-  </div>
 
-  <!-- TWO PICTURE CONTAINERS ON DASHBOARD -->
-  <section id="dashboardHub" class="hub-grid">
-    <button type="button" class="hub-card" id="openAlbumContainerBtn">
-      <div class="hub-media">
-        <span class="hub-tag album-badge">♛ BRIDAL & FULL-HAND ALBUM</span>
-        <svg viewBox="45 78 330 470" xmlns="http://www.w3.org/2000/svg">
-          <path d="M148 535 L148 432 C128 405 106 368 80 326 C66 304 82 282 102 296 C118 308 130 330 139 348 L137 212 C137 186 163 186 164 212 L168 292 L175 142 C176 114 203 114 204 142 L206 284 L217 118 C219 88 246 88 247 118 L246 284 L258 148 C260 120 285 122 284 150 L278 298 L294 210 C298 185 321 189 318 216 L298 362 C292 402 278 422 272 435 L272 535 Z" fill="#f9efe0" stroke="#cbb494" stroke-width="2.4"/>
-          <path d="M148 442 L272 442 M148 486 L272 486 M156 442 L188 486 M188 442 L220 486 M220 442 L252 486 M188 442 L156 486 M220 442 L188 486 M252 442 L220 486" fill="none" stroke="#5a281e" stroke-width="2.6"/>
-          <circle cx="214" cy="362" r="9" fill="none" stroke="#5a281e" stroke-width="2.6"/>
-          <circle cx="214" cy="362" r="24" fill="none" stroke="#5a281e" stroke-width="2.6"/>
-          <circle cx="214" cy="362" r="42" fill="none" stroke="#5a281e" stroke-width="2.6"/>
-          <path d="M85 316 Q76 294 106 303 Z M139 222 Q150 188 163 222 Z M176 160 Q190 116 203 160 Z M218 138 Q232 90 246 138 Z M259 163 Q271 122 283 163 Z M295 222 Q306 188 317 222 Z" fill="#48130a"/>
-        </svg>
-      </div>
-      <div class="hub-body">
-        <strong>Bridal & Full-Hand Album</strong>
-        <span>Complete full-hand & dulhan designs with AI Look, Blueprint, brush-paint fingertip caps, right-side speed bar & Harmonium music.</span>
-        <small>Open Bridal & Full-Hand Album →</small>
-      </div>
-    </button>
-
-    <button type="button" class="hub-card" id="openMotifContainerBtn">
-      <div class="hub-media">
-        <span class="hub-tag">✦ REGIONAL STYLE & MOTIF STUDIO</span>
-        <svg viewBox="100 50 400 340" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="300" cy="220" r="18" fill="none" stroke="#5a281e" stroke-width="4.5"/>
-          <circle cx="300" cy="220" r="42" fill="none" stroke="#5a281e" stroke-width="4.5"/>
-          <circle cx="300" cy="220" r="78" fill="none" stroke="#5a281e" stroke-width="4.5"/>
-          <path d="M300 142 C275 165 275 190 300 202 C325 190 325 165 300 142 Z M300 298 C275 275 275 250 300 238 C325 250 325 275 300 298 Z M222 220 C245 195 270 195 282 220 C270 245 245 245 222 220 Z M378 220 C355 195 330 195 318 220 C330 245 355 245 378 220 Z" fill="none" stroke="#7c3f37" stroke-width="4.2"/>
-          <circle cx="300" cy="118" r="4" fill="#5a281e"/><circle cx="300" cy="322" r="4" fill="#5a281e"/><circle cx="198" cy="220" r="4" fill="#5a281e"/><circle cx="402" cy="220" r="4" fill="#5a281e"/>
-        </svg>
-      </div>
-      <div class="hub-body">
-        <strong>Regional Style & Motif Studio</strong>
-        <span>6 country & special styles with Hatheli, Fingers, Back Hand & Wrist rows, right-side speed slider & Harmonium music.</span>
-        <small>Open Regional Style & Motif Studio →</small>
-      </div>
-    </button>
-  </section>
-
-  <!-- CONTAINER 1 VIEW: BRIDAL & FULL-HAND ALBUM -->
-  <section id="hubAlbumContainer">
-    <section id="alb_albumRowsView"></section>
-
-    <section id="alb_studioView">
-      <div class="studio-top">
+    <div class="dual-dashboard-grid">
+      <!-- LEFT CONTAINER: PART-BY-PART TRAINER (INDEX.HTML) -->
+      <div class="dash-box left-box" id="openLeftModule">
         <div>
-          <div id="alb_studioTag" style="font-size:10px;color:var(--rose);font-weight:800;letter-spacing:1.4px">LEVEL 1 · INDIAN FULL DULHAN</div>
-          <h2 id="alb_studioHeading">Design Title</h2>
+          <span class="dash-pill">Studio 1 • Part Trainer</span>
+          <div class="dash-emblem">✿</div>
+          <h2>Hand Parts & Motifs Studio</h2>
+          <p>Learn Hatheli, Fingers, Back Hand & Wrist designs stroke-by-stroke with Harmonium music.</p>
         </div>
-        <button id="alb_returnTopBtn">← Return to Last Page</button>
-      </div>
-
-      <div class="digital-board">
-        <div class="board-header">
-          <span id="alb_stageLabel">AI Look</span>
-          <div class="mode-tabs">
-            <button type="button" id="alb_tabAiLook" class="active">📷 AI Look</button>
-            <button type="button" id="alb_tabBlueprint">📐 Blueprint</button>
-          </div>
-        </div>
-
-        <div class="stage-wrap">
-          <div class="hud-top-left">
-            <div class="hud-chip" id="alb_hudZoneBadge">Level 1 · AI Look</div>
-          </div>
-          <div class="hud-top-right">
-            <button type="button" class="music-pill" id="alb_musicToggleBtn">🎹 Harmonium: ON</button>
-          </div>
-
-          <div class="vertical-speed-rail" id="alb_rightSpeedRail" title="Slide finger up or down to adjust speed">
-            <span class="v-speed-title">SPD</span>
-            <div class="v-slider-wrap">
-              <input id="alb_speed" class="v-slider" type="range" min="0.1" max="1.0" step="0.1" value="0.3">
-            </div>
-            <span class="v-speed-val" id="alb_speedValue">0.3×</span>
-          </div>
-
-          <div class="single-ai-box" id="alb_singleAiBox">
-            <img id="alb_realAiImg" alt="Full Hand Real AI Henna Look">
-          </div>
-
-          <div class="single-svg-box" id="alb_singleSvgBox">
-            <svg id="alb_fullHandSvg" viewBox="45 78 330 470" xmlns="http://www.w3.org/2000/svg"></svg>
-          </div>
-        </div>
-
-        <div class="board-tip">
-          <span id="alb_tipText">Switch between AI Look & Blueprint above, or tap Learn With Animation.</span>
-          <span id="alb_progressPct" style="color:#fff">AI LOOK</span>
-        </div>
-
-        <div class="simple-controls">
-          <button class="dark learn-btn" id="alb_learnAnimBtn">▶ Learn With Animation</button>
-          <button id="alb_returnBottomBtn">← Return to Last Page</button>
-          <button class="gold" id="alb_nextDesignBtn">Next Design →</button>
+        <div style="width:100%">
+          <div class="dash-stats">6 Styles • 288 Motifs • Cone Speed</div>
+          <button type="button" class="dark dash-action">Open Part Trainer →</button>
         </div>
       </div>
-    </section>
+
+      <!-- RIGHT CONTAINER: 24 FULL-HAND ALBUM (ALBUM.HTML) -->
+      <div class="dash-box right-box" id="openRightModule">
+        <div>
+          <span class="dash-pill">Studio 2 • Full Album</span>
+          <div class="dash-emblem">♕</div>
+          <h2>24 Full-Hand Bridal Album</h2>
+          <p>Explore complete wrist-to-fingertip masterpieces with Real AI Look, Blueprint & Animation.</p>
+        </div>
+        <div style="width:100%">
+          <div class="dash-stats">24 Full Hands • AI Look • Blueprint</div>
+          <button type="button" class="gold dash-action">Open Full Album →</button>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- CONTAINER 2 VIEW: REGIONAL STYLE & MOTIF STUDIO -->
-  <section id="hubMotifContainer" style="display:none">
-    <section id="styles" class="card">
+  <!-- =========================================================
+       MODULE 1A: PART TRAINER — STYLES PANEL
+       ========================================================= -->
+  <section id="m1StylesView" class="view-section">
+    <div class="card">
       <div class="section-head">
-        <h2>Choose your country & style</h2>
-        <small>Select a famous style</small>
+        <div>
+          <h2>Choose Country & Style (Part-by-Part Trainer)</h2>
+          <small>48 unique designs per style across Palm, Fingers, Back Hand & Wrist</small>
+        </div>
+        <button type="button" onclick="navigateTo('dashboardView')">🏠 Dashboard</button>
       </div>
       <div class="style-grid">
-        <button class="style-card" data-style="Indian"><span class="symbol">✿</span><strong>Indian</strong><small>Traditional motifs</small></button>
-        <button class="style-card" data-style="Pakistani"><span class="symbol">❀</span><strong>Pakistani</strong><small>Khafif & Mughal jaal</small></button>
-        <button class="style-card" data-style="Arabic"><span class="symbol">❧</span><strong>Arabic</strong><small>Bold Gulf vines</small></button>
-        <button class="style-card" data-style="Turkish"><span class="symbol">✧</span><strong>Turkish</strong><small>Ottoman & geometric</small></button>
-        <button class="style-card" data-style="Bridal Special"><span class="symbol">♕</span><strong>Bridal Special</strong><small>Heavy dulhan art</small></button>
-        <button class="style-card" data-style="Party Special"><span class="symbol">✺</span><strong>Party Special</strong><small>Chic quick designs</small></button>
+        <button class="style-card" data-m1style="Indian"><span class="symbol">✿</span><strong>Indian</strong><small>Traditional motifs</small></button>
+        <button class="style-card" data-m1style="Pakistani"><span class="symbol">❀</span><strong>Pakistani</strong><small>Khafif & Mughal jaal</small></button>
+        <button class="style-card" data-m1style="Arabic"><span class="symbol">❧</span><strong>Arabic</strong><small>Bold Gulf vines</small></button>
+        <button class="style-card" data-m1style="Turkish"><span class="symbol">✧</span><strong>Turkish</strong><small>Ottoman & geometric</small></button>
+        <button class="style-card" data-m1style="Bridal Special"><span class="symbol">♕</span><strong>Bridal Special</strong><small>Heavy dulhan art</small></button>
+        <button class="style-card" data-m1style="Party Special"><span class="symbol">✺</span><strong>Party Special</strong><small>Chic quick designs</small></button>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="collection">
-      <div class="collection-title">
+  <!-- =========================================================
+       MODULE 1B: PART TRAINER — 4 ROWS x 12 DESIGNS
+       ========================================================= -->
+  <section id="m1CollectionView" class="view-section">
+    <div class="collection-title">
+      <div>
+        <div id="m1CollectionTag" style="font-size:10px;color:var(--rose);font-weight:800;letter-spacing:1.4px">AUTHENTIC COLLECTION · 48 UNIQUE DESIGNS</div>
+        <h2 id="m1CollectionName">Indian Mehendi</h2>
+      </div>
+      <button type="button" onclick="navigateTo('m1StylesView')">← All Styles</button>
+    </div>
+    <div id="m1CategoryRows"></div>
+  </section>
+
+  <!-- =========================================================
+       MODULE 1C: PART TRAINER — STEP-BY-STEP CONE ANIMATION
+       ========================================================= -->
+  <section id="m1LessonView" class="view-section">
+    <div class="lesson-top">
+      <div>
+        <div id="m1LessonCatTag" style="font-size:10px;color:var(--rose);font-weight:800;letter-spacing:1.4px">HATHELI (PALM) · STEP-BY-STEP</div>
+        <h2 id="m1LessonHeading">Design Name</h2>
+      </div>
+      <button type="button" onclick="goBackHandler()">← Back to List</button>
+    </div>
+
+    <div class="simple-studio">
+      <div class="board-header">
+        <span id="m1StageLabel">Drawing Stroke 1...</span>
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+          <button type="button" class="music-pill" id="m1MusicBtn">🎹 Harmonium: ON</button>
+          <span class="step-badge" id="m1StyleBadge">Indian Style</span>
+        </div>
+      </div>
+
+      <div class="paper">
+        <div class="vertical-speed-rail" title="Slide up or down to adjust cone speed">
+          <span class="v-speed-title">SPD</span>
+          <div class="v-slider-wrap">
+            <input id="m1Speed" class="v-slider" type="range" min="0.1" max="1.0" step="0.1" value="0.3">
+          </div>
+          <span class="v-speed-val" id="m1SpeedVal">0.3×</span>
+        </div>
+        <svg id="m1LessonSvg" viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div class="board-tip">
+        <span id="m1TipText">Watch the cone draw from center to outer petals.</span>
+        <span id="m1ProgressPct" style="color:#fff">0%</span>
+      </div>
+
+      <div class="simple-controls">
+        <div class="btn-group" style="width:100%;justify-content:space-between">
+          <button class="dark" id="m1ReplayBtn">↻ Replay</button>
+          <button type="button" onclick="goBackHandler()">← Back</button>
+          <button class="gold" id="m1NextBtn">Next Design →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODULE 2A: FULL-HAND ALBUM (24 DESIGNS)
+       ========================================================= -->
+  <section id="m2AlbumView" class="view-section">
+    <div class="card">
+      <div class="section-head">
         <div>
-          <div id="collectionTag" style="font-size:10px;color:var(--rose);font-weight:800;letter-spacing:1.5px">AUTHENTIC COLLECTION · 48 UNIQUE DESIGNS</div>
-          <h2 id="collectionName">Indian Mehendi</h2>
+          <h2>Full-Hand Masterpiece Album (24 Heavy Designs)</h2>
+          <small>Real AI Henna Look + Full-Hand Anatomical Blueprint</small>
         </div>
-        <button id="backStyles">← Return to Last Page</button>
-      </div>
-      <div id="categoryRows"></div>
-    </section>
-
-    <section id="lesson">
-      <div class="lesson-top">
-        <div>
-          <div id="lessonCatTag" style="font-size:10px;color:var(--rose);font-weight:800;letter-spacing:1.5px">HATHELI (PALM) · STEP-BY-STEP</div>
-          <h2 id="lessonHeading">Design Name</h2>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="meta-pill" id="m2CountBadge">24 Full Hands</span>
+          <button type="button" onclick="navigateTo('dashboardView')">🏠 Dashboard</button>
         </div>
-        <button id="returnCollection">← Return to Last Page</button>
+      </div>
+      <div class="filter-bar" id="m2FilterBar"></div>
+      <div class="album-grid" id="m2AlbumGrid"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODULE 2B: FULL-HAND DIGITAL STUDIO CANVAS
+       ========================================================= -->
+  <section id="m2StudioView" class="view-section">
+    <div class="lesson-top">
+      <div>
+        <div id="m2StudioTag" style="font-size:10px;color:var(--rose);font-weight:800;letter-spacing:1.4px">INDIAN FULL-HAND ALBUM · 1 OF 24</div>
+        <h2 id="m2StudioHeading">Design Title</h2>
+      </div>
+      <button type="button" onclick="goBackHandler()">← Back to Album</button>
+    </div>
+
+    <div class="digital-board">
+      <div class="board-header">
+        <span id="m2StageLabel">1. Real AI Henna Showcase (Full Hand)</span>
+        <div class="mode-tabs">
+          <button type="button" id="m2TabShowcase" class="active">📷 AI Look</button>
+          <button type="button" id="m2TabBlueprint">📐 Blueprint</button>
+          <button type="button" id="m2TabAnimate">▶ Step-by-Step</button>
+        </div>
       </div>
 
-      <div class="simple-studio">
-        <div class="board-header">
-          <span id="stageLabel">Drawing Stroke 1 of 6...</span>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <button type="button" class="music-pill" id="musicToggleBtn">🎹 Harmonium: ON</button>
-            <span class="step-badge" id="styleBadge">Indian Style</span>
+      <div class="stage-wrap">
+        <div class="hud-top-left">
+          <div class="hud-chip zone" id="m2HudZone">Zone I–IV · Full Hand Architecture</div>
+          <div class="hud-chip" id="m2HudSub">Wrist Cuff → Palm Art → Upper Connectors → Finger Sleeves</div>
+        </div>
+        <div class="hud-top-right">
+          <span class="hud-spec" id="m2HudCone">✒ 0.6mm Bridal Tip</span>
+          <span class="hud-spec" id="m2HudTime">⏱ 45 Mins · Dulhan Heavy</span>
+        </div>
+
+        <div class="showcase-box" id="m2ShowcaseBox">
+          <img id="m2RealImg" alt="Full Hand Real AI Henna Showcase">
+          <div class="showcase-banner">
+            <span id="m2ShowcaseCap">📷 Full-Hand Natural Henna Stain Look</span>
+            <button type="button" class="gold" id="m2JumpBpBtn" style="padding:5px 10px;font-size:11px">View Blueprint →</button>
           </div>
         </div>
 
-        <div class="paper">
-          <div class="vertical-speed-rail" title="Slide up or down to adjust cone speed">
-            <span class="v-speed-title">SPD</span>
-            <div class="v-slider-wrap">
-              <input id="speed" class="v-slider" type="range" min="0.1" max="1.0" step="0.1" value="0.3">
-            </div>
-            <span class="v-speed-val" id="speedValue">0.3×</span>
+        <svg id="m2FullHandSvg" viewBox="45 78 330 470" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div class="board-tip">
+        <span id="m2TipText">Inspect the full-hand natural stain look first, then switch to Blueprint or Step-by-Step.</span>
+        <span id="m2ProgressPct" style="color:#fff">REAL LOOK</span>
+      </div>
+
+      <div class="simple-controls">
+        <div class="speed-box">
+          <div>
+            <span>✦ Cone Speed:</span>
+            <div class="speed-sub">0.1× Ultra Slow → 1.0× Max</div>
           </div>
-          <svg id="lessonSvg" viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg"></svg>
+          <input id="m2Speed" type="range" min="0.1" max="1.0" step="0.1" value="0.3">
+          <span id="m2SpeedVal" style="min-width:34px;color:var(--green)">0.3×</span>
         </div>
 
-        <div class="board-tip">
-          <span id="tipText">Watch the cone draw from center to outer petals.</span>
-          <span id="progressPct" style="color:#fff">0%</span>
-        </div>
-
-        <div class="simple-controls">
-          <div class="btn-group" style="width:100%;justify-content:space-between">
-            <button class="dark" id="replayBtn">↻ Replay Animation</button>
-            <button id="returnBottomBtn">← Return to Last Page</button>
-            <button class="gold" id="nextDesignBtn">Next Design →</button>
-          </div>
+        <div class="btn-group">
+          <button class="dark" id="m2ReplayBtn">↻ Replay</button>
+          <button type="button" onclick="goBackHandler()">← Back</button>
+          <button class="gold" id="m2NextBtn">Next Full Design →</button>
         </div>
       </div>
-    </section>
+    </div>
   </section>
 </main>
 
-<footer>Afiya Mehendi Design Studio · Unified Studio</footer>
+<footer>Afiya Mehendi Design Studio · Unified Mobile & Desktop Studio</footer>
 
 <script>
 const NS = 'http://www.w3.org/2000/svg';
 const $ = id => document.getElementById(id);
 
-const pt = (cx, cy, r, deg) => { const rad = (deg * Math.PI) / 180; return [+(cx + r * Math.cos(rad)).toFixed(1), +(cy + r * Math.sin(rad)).toFixed(1)]; };
-function circle(cx, cy, r) { return `M${cx - r} ${cy} A${r} ${r} 0 1 0 ${cx + r} ${cy} A${r} ${r} 0 1 0 ${cx - r} ${cy}`; }
-function petalRing(cx, cy, rIn, rOut, count, rot = 0) { let d = ''; const step = 360 / count; for (let i = 0; i < count; i++) { const a1 = rot + i * step, aMid = a1 + step / 2, a2 = a1 + step; const [x1, y1] = pt(cx, cy, rIn, a1), [xm, ym] = pt(cx, cy, rOut, aMid), [x2, y2] = pt(cx, cy, rIn, a2); const [c1x, c1y] = pt(cx, cy, rOut * 0.92, a1 + step * 0.22), [c2x, c2y] = pt(cx, cy, rOut * 0.92, a2 - step * 0.22); d += `M${x1} ${y1} Q${c1x} ${c1y} ${xm} ${ym} Q${c2x} ${c2y} ${x2} ${y2} `; } return d.trim(); }
-function pointedStarRing(cx, cy, rIn, rOut, count, rot = 0) { let d = ''; const step = 360 / count; for (let i = 0; i < count; i++) { const [x1, y1] = pt(cx, cy, rIn, rot + i * step), [xm, ym] = pt(cx, cy, rOut, rot + i * step + step / 2), [x2, y2] = pt(cx, cy, rIn, rot + (i + 1) * step); d += (i === 0 ? `M${x1} ${y1} ` : '') + `L${xm} ${ym} L${x2} ${y2} `; } return d.trim() + ' Z'; }
-function scallopRing(cx, cy, r, count, bulge = 12) { let d = ''; const step = 360 / count; for (let i = 0; i < count; i++) { const [x1, y1] = pt(cx, cy, r, i * step), [x2, y2] = pt(cx, cy, r, (i + 1) * step), [cx1, cy1] = pt(cx, cy, r + bulge, (i + 0.5) * step); d += (i === 0 ? `M${x1} ${y1} ` : '') + `Q${cx1} ${cy1} ${x2} ${y2} `; } return d.trim(); }
-function dotRing(cx, cy, r, count, size = 3.2) { let d = ''; for (let i = 0; i < count; i++) { const [x, y] = pt(cx, cy, r, (360 / count) * i); d += circle(x, y, size) + ' '; } return d.trim(); }
-function paisley(cx, cy, s = 1) { return `M${cx} ${cy - 75*s} C${cx + 55*s} ${cy - 55*s}, ${cx + 68*s} ${cy + 35*s}, ${cx} ${cy + 75*s} C${cx - 65*s} ${cy + 40*s}, ${cx - 58*s} ${cy - 30*s}, ${cx - 10*s} ${cy - 48*s} C${cx + 18*s} ${cy - 58*s}, ${cx + 22*s} ${cy - 22*s}, ${cx - 4*s} ${cy - 18*s}`; }
-function lotus(cx, cy, s = 1) { return [`M${cx} ${cy + 65*s} Q${cx - 32*s} ${cy - 5*s} ${cx} ${cy - 80*s} Q${cx + 32*s} ${cy - 5*s} ${cx} ${cy + 65*s}`, `M${cx - 15*s} ${cy + 62*s} Q${cx - 75*s} ${cy + 5*s} ${cx - 55*s} ${cy - 55*s} Q${cx - 22*s} ${cy - 25*s} ${cx - 12*s} ${cy + 55*s}`, `M${cx + 15*s} ${cy + 62*s} Q${cx + 75*s} ${cy + 5*s} ${cx + 55*s} ${cy - 55*s} Q${cx + 22*s} ${cy - 25*s} ${cx + 12*s} ${cy + 55*s}`]; }
-function tulip(cx, cy, s = 1) { return [`M${cx} ${cy + 70*s} Q${cx - 55*s} ${cy + 10*s} ${cx - 32*s} ${cy - 65*s} Q${cx - 8*s} ${cy - 35*s} ${cx} ${cy - 82*s} Q${cx + 8*s} ${cy - 35*s} ${cx + 32*s} ${cy - 65*s} Q${cx + 55*s} ${cy + 10*s} ${cx} ${cy + 70*s}`, `M${cx} ${cy + 70*s} L${cx} ${cy - 60*s}`]; }
-function jaaliGrid(x0, y0, w, h, step = 24) { let d = `M${x0} ${y0} L${x0+w} ${y0} L${x0+w} ${y0+h} L${x0} ${y0+h} Z `; for (let x = x0 + step; x < x0 + w; x += step) d += `M${x} ${y0} L${x} ${y0+h} `; for (let y = y0 + step; y < y0 + h; y += step) d += `M${x0} ${y} L${x0+w} ${y} `; return d.trim(); }
-function diagJaali(x0, y0, w, h, step = 28) { let d = `M${x0} ${y0} L${x0+w} ${y0} L${x0+w} ${y0+h} L${x0} ${y0+h} Z `; const cols = Math.floor(w / step), rows = Math.floor(h / step); for (let r = 0; r < rows; r++) { for (let c = 0; c < cols; c++) { const x = x0 + c * step, y = y0 + r * step; d += `M${x} ${y} L${x+step} ${y+step} M${x+step} ${y} L${x} ${y+step} `; } } return d.trim(); }
+/* =========================================================
+   SHARED GEOMETRY HELPERS
+   ========================================================= */
+const pt = (cx, cy, r, deg) => {
+  const rad = (deg * Math.PI) / 180;
+  return [+(cx + r * Math.cos(rad)).toFixed(1), +(cy + r * Math.sin(rad)).toFixed(1)];
+};
+function circle(cx, cy, r) {
+  return `M${cx - r} ${cy} A${r} ${r} 0 1 0 ${cx + r} ${cy} A${r} ${r} 0 1 0 ${cx - r} ${cy}`;
+}
+function spiral(cx, cy, turns = 2.5, maxR = 26) {
+  let d = `M${cx} ${cy} `;
+  const steps = Math.round(turns * 18);
+  for (let i = 1; i <= steps; i++) {
+    const t = i / steps;
+    const [x, y] = pt(cx, cy, maxR * t, t * turns * 360);
+    d += `L${x} ${y} `;
+  }
+  return d.trim();
+}
+function petalRing(cx, cy, rIn, rOut, count, rot = 0) {
+  let d = '';
+  const step = 360 / count;
+  for (let i = 0; i < count; i++) {
+    const a1 = rot + i * step, aMid = a1 + step / 2, a2 = a1 + step;
+    const [x1, y1] = pt(cx, cy, rIn, a1);
+    const [xm, ym] = pt(cx, cy, rOut, aMid);
+    const [x2, y2] = pt(cx, cy, rIn, a2);
+    const [c1x, c1y] = pt(cx, cy, rOut * 0.92, a1 + step * 0.22);
+    const [c2x, c2y] = pt(cx, cy, rOut * 0.92, a2 - step * 0.22);
+    d += `M${x1} ${y1} Q${c1x} ${c1y} ${xm} ${ym} Q${c2x} ${c2y} ${x2} ${y2} `;
+  }
+  return d.trim();
+}
+function pointedStarRing(cx, cy, rIn, rOut, count, rot = 0) {
+  let d = '';
+  const step = 360 / count;
+  for (let i = 0; i < count; i++) {
+    const [x1, y1] = pt(cx, cy, rIn, rot + i * step);
+    const [xm, ym] = pt(cx, cy, rOut, rot + i * step + step / 2);
+    const [x2, y2] = pt(cx, cy, rIn, rot + (i + 1) * step);
+    d += (i === 0 ? `M${x1} ${y1} ` : '') + `L${xm} ${ym} L${x2} ${y2} `;
+  }
+  return d.trim() + ' Z';
+}
+function scallopRing(cx, cy, r, count, bulge = 12) {
+  let d = '';
+  const step = 360 / count;
+  for (let i = 0; i < count; i++) {
+    const [x1, y1] = pt(cx, cy, r, i * step);
+    const [x2, y2] = pt(cx, cy, r, (i + 1) * step);
+    const [cx1, cy1] = pt(cx, cy, r + bulge, (i + 0.5) * step);
+    d += (i === 0 ? `M${x1} ${y1} ` : '') + `Q${cx1} ${cy1} ${x2} ${y2} `;
+  }
+  return d.trim();
+}
+function dotRing(cx, cy, r, count, size = 3.2) {
+  let d = '';
+  for (let i = 0; i < count; i++) {
+    const [x, y] = pt(cx, cy, r, (360 / count) * i);
+    d += circle(x, y, size) + ' ';
+  }
+  return d.trim();
+}
+function paisley(cx, cy, s = 1) {
+  return `M${cx} ${cy - 75*s} C${cx + 55*s} ${cy - 55*s}, ${cx + 68*s} ${cy + 35*s}, ${cx} ${cy + 75*s} C${cx - 65*s} ${cy + 40*s}, ${cx - 58*s} ${cy - 30*s}, ${cx - 10*s} ${cy - 48*s} C${cx + 18*s} ${cy - 58*s}, ${cx + 22*s} ${cy - 22*s}, ${cx - 4*s} ${cy - 18*s}`;
+}
+function lotus(cx, cy, s = 1) {
+  return [
+    `M${cx} ${cy + 65*s} Q${cx - 32*s} ${cy - 5*s} ${cx} ${cy - 80*s} Q${cx + 32*s} ${cy - 5*s} ${cx} ${cy + 65*s}`,
+    `M${cx - 15*s} ${cy + 62*s} Q${cx - 75*s} ${cy + 5*s} ${cx - 55*s} ${cy - 55*s} Q${cx - 22*s} ${cy - 25*s} ${cx - 12*s} ${cy + 55*s}`,
+    `M${cx + 15*s} ${cy + 62*s} Q${cx + 75*s} ${cy + 5*s} ${cx + 55*s} ${cy - 55*s} Q${cx + 22*s} ${cy - 25*s} ${cx + 12*s} ${cy + 55*s}`,
+    `M${cx - 28*s} ${cy + 65*s} Q${cx - 110*s} ${cy + 35*s} ${cx - 95*s} ${cy - 18*s} Q${cx - 55*s} ${cy - 2*s} ${cx - 25*s} ${cy + 60*s}`,
+    `M${cx + 28*s} ${cy + 65*s} Q${cx + 110*s} ${cy + 35*s} ${cx + 95*s} ${cy - 18*s} Q${cx + 55*s} ${cy - 2*s} ${cx + 25*s} ${cy + 60*s}`
+  ];
+}
+function jaaliGrid(x0, y0, w, h, step = 24) {
+  let d = `M${x0} ${y0} L${x0+w} ${y0} L${x0+w} ${y0+h} L${x0} ${y0+h} Z `;
+  for (let x = x0 + step; x < x0 + w; x += step) d += `M${x} ${y0} L${x} ${y0+h} `;
+  for (let y = y0 + step; y < y0 + h; y += step) d += `M${x0} ${y} L${x0+w} ${y} `;
+  return d.trim();
+}
+function diagJaali(x0, y0, w, h, step = 28) {
+  let d = `M${x0} ${y0} L${x0+w} ${y0} L${x0+w} ${y0+h} L${x0} ${y0+h} Z `;
+  const cols = Math.floor(w / step), rows = Math.floor(h / step);
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const x = x0 + c * step, y = y0 + r * step;
+      d += `M${x} ${y} L${x+step} ${y+step} M${x+step} ${y} L${x} ${y+step} `;
+    }
+  }
+  return d.trim();
+}
+function boldArabicVine(x1, y1, x2, y2, leaves = 6) {
+  const cx1 = x1 + (x2 - x1) * 0.25 - 45, cy1 = y1 + (y2 - y1) * 0.25 - 40;
+  const cx2 = x1 + (x2 - x1) * 0.75 + 45, cy2 = y1 + (y2 - y1) * 0.75 + 40;
+  const stem = `M${x1} ${y1} C${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`;
+  let leftLeaves = '', rightLeaves = '';
+  for (let i = 1; i <= leaves; i++) {
+    const t = i / (leaves + 1), mt = 1 - t;
+    const bx = mt*mt*mt*x1 + 3*mt*mt*t*cx1 + 3*mt*t*t*cx2 + t*t*t*x2;
+    const by = mt*mt*mt*y1 + 3*mt*mt*t*cy1 + 3*mt*t*t*cy2 + t*t*t*y2;
+    const dir = i % 2 === 0 ? 1 : -1;
+    const leaf = `M${bx.toFixed(1)} ${by.toFixed(1)} C${(bx + 15*dir).toFixed(1)} ${(by - 42).toFixed(1)}, ${(bx + 54*dir).toFixed(1)} ${(by - 28).toFixed(1)}, ${(bx + 46*dir).toFixed(1)} ${(by - 2).toFixed(1)} C${(bx + 32*dir).toFixed(1)} ${(by + 14).toFixed(1)}, ${(bx + 10*dir).toFixed(1)} ${(by + 6).toFixed(1)}, ${bx.toFixed(1)} ${by.toFixed(1)} `;
+    if (dir === 1) rightLeaves += leaf; else leftLeaves += leaf;
+  }
+  return [stem, leftLeaves.trim(), rightLeaves.trim()];
+}
+
+/* =========================================================
+   NAVIGATION CONTROLLER (UNIFIED DASHBOARD + BOTH MODULES)
+   ========================================================= */
+let activeViewId = 'dashboardView';
+let m1AnimId = null;
+let m2AnimId = null;
+
+function stopAllAnimations() {
+  if (m1AnimId) { cancelAnimationFrame(m1AnimId); m1AnimId = null; }
+  if (m2AnimId) { cancelAnimationFrame(m2AnimId); m2AnimId = null; }
+  stopHarmoniumMusic();
+}
+
+function navigateTo(viewId) {
+  stopAllAnimations();
+  activeViewId = viewId;
+  document.querySelectorAll('.view-section').forEach(sec => {
+    sec.style.display = sec.id === viewId ? 'block' : 'none';
+  });
+  $('headerBack').style.display = viewId === 'dashboardView' ? 'none' : 'inline-block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goBackHandler() {
+  if (activeViewId === 'm1LessonView') navigateTo('m1CollectionView');
+  else if (activeViewId === 'm1CollectionView') navigateTo('m1StylesView');
+  else if (activeViewId === 'm1StylesView') navigateTo('dashboardView');
+  else if (activeViewId === 'm2StudioView') navigateTo('m2AlbumView');
+  else if (activeViewId === 'm2AlbumView') navigateTo('dashboardView');
+}
+
+$('brandHomeBtn').onclick = () => navigateTo('dashboardView');
+$('headerBack').onclick = goBackHandler;
+$('openLeftModule').onclick = () => navigateTo('m1StylesView');
+$('openRightModule').onclick = () => navigateTo('m2AlbumView');
+
+/* =========================================================
+   MODULE 1: PART-BY-PART TRAINER (INDEX.HTML LOGIC)
+   ========================================================= */
 const FINGER_OUTLINE = 'M248 350 L248 145 Q300 85 352 145 L352 350';
 
-/* Shared Harmonium Reed Music Engine */
+const M1_STYLE_DATA = {
+  'Indian': {
+    strokeWidth: 4.5,
+    hatheli: [
+      { name: 'Indian Royal Mandala', tip: 'Begin with center bindu & inner ring, then add layered petals & outer dots.', steps: [circle(300,220,14), circle(300,220,32), petalRing(300,220,32,68,8,0), scallopRing(300,220,72,16,12), petalRing(300,220,86,132,12,15), dotRing(300,220,146,24,3.5)] },
+      { name: 'Sacred Lotus Medallion', tip: 'Start with center lotus petal, open side petals, then frame with a halo.', steps: [...lotus(300,230,1.05), scallopRing(300,225,132,20,10)] },
+      { name: 'Twin Kairi (Paisley) Heart', tip: 'Draw the main kairi curve first, add inner curl, then mirror with floral fill.', steps: [paisley(255,220,1.15), paisley(355,225,0.9), circle(252,235,18), petalRing(252,235,18,38,8,10), dotRing(255,220,92,16,3)] },
+      { name: 'Traditional Jaali Dome', tip: 'Outline the arch dome, fill fine criss-cross jaali mesh, and finish with border scallops.', steps: ['M195 330 L195 210 Q300 95 405 210 L405 330 Z', 'M212 318 L212 215 Q300 118 388 215 L388 318 Z', jaaliGrid(220,185,160,125,26), petalRing(300,152,12,34,8,0), 'M185 344 Q300 326 415 344'] },
+      { name: 'Mayur (Peacock) Chakra', tip: 'Draw sweeping peacock neck curve, inner eye mandala, and flowing tail plumes.', steps: ['M210 340 C190 210 265 115 365 145 C430 165 415 265 335 265 C280 265 270 210 315 190', circle(335,215,22), petalRing(335,215,22,46,10,12), 'M225 320 Q285 350 385 335', 'M240 345 Q310 375 405 355', dotRing(335,215,58,14,3)] },
+      { name: 'Surya Sunburst Chakra', tip: 'Begin with spiral center, add radiating flame petals, and outer pearl dots.', steps: [spiral(300,220,2.5,26), circle(300,220,38), petalRing(300,220,38,85,12,5), circle(300,220,96), scallopRing(300,220,98,24,11), dotRing(300,220,122,24,3.5)] },
+      { name: 'Jhumka Chandelier Palm', tip: 'Draw top floral stud, central hanging dome, and delicate jhumka latkan drops.', steps: [circle(300,110,16), petalRing(300,110,16,36,8,0), 'M230 225 Q300 140 370 225 Z', scallopRing(300,225,42,10,9), 'M245 225 L245 285 M272 225 L272 305 M300 225 L300 318 M328 225 L328 305 M355 225 L355 285', `${circle(245,293,6)} ${circle(272,313,6)} ${circle(300,326,7)} ${circle(328,313,6)} ${circle(355,293,6)}`] },
+      { name: 'Kalash & Mango Motif', tip: 'Draw ceremonial Kalash pot base, coconut top, and sacred mango leaves.', steps: ['M255 195 C220 235 225 305 265 325 L335 325 C375 305 380 235 345 195 Z', 'M260 195 L250 172 L350 172 L340 195', 'M275 172 Q300 125 325 172', 'M255 172 Q215 135 235 115 Q265 135 275 172', 'M345 172 Q385 135 365 115 Q335 135 325 172', petalRing(300,260,10,32,8,0)] },
+      { name: 'Rajasthani Mirror Grid', tip: 'Create diamond frame, fill geometric mirror squares, and add corner blooms.', steps: ['M300 95 L425 220 L300 345 L175 220 Z', 'M300 125 L395 220 L300 315 L205 220 Z', 'M252 172 L348 268 M348 172 L252 268 M300 125 L300 315 M205 220 L395 220', circle(300,220,24), petalRing(300,220,24,48,8,22), dotRing(300,220,134,20,3.5)] },
+      { name: 'Diya Lamp & Lotus', tip: 'Sketch traditional festive Diya oil lamp with flame and lotus petals.', steps: ['M205 255 Q300 335 395 255 Q300 280 205 255 Z', 'M300 245 Q272 200 300 155 Q328 200 300 245', 'M300 140 Q285 115 300 95 Q315 115 300 140', petalRing(300,295,10,28,6,0), dotRing(300,210,115,16,3)] },
+      { name: 'Marigold Garland Chakra', tip: 'Layer dense Indian genda (marigold) scalloped rings around a central tilak.', steps: [circle(300,220,12), scallopRing(300,220,26,12,8), scallopRing(300,220,52,16,10), scallopRing(300,220,82,20,12), scallopRing(300,220,114,24,12), dotRing(300,220,142,24,3.5)] },
+      { name: 'Temple Bell & Toran', tip: 'Draw festive door toran arches suspending traditional temple bells.', steps: ['M165 145 Q232 205 300 145 Q368 205 435 145', 'M165 162 Q232 222 300 162 Q368 222 435 162', 'M205 255 Q232 195 260 255 Z', 'M270 275 Q300 205 330 275 Z', 'M340 255 Q368 195 395 255 Z', `${circle(232,265,6)} ${circle(300,286,7)} ${circle(368,265,6)}`] }
+    ],
+    fingers: [
+      { name: 'Full Alta Tip Cap', tip: 'Draw double horizontal ring bands, scallop lace, and shaded fingertip cap.', steps: [FINGER_OUTLINE, 'M248 175 L352 175 M248 192 L352 192', 'M254 170 Q300 102 346 170 Z', 'M248 205 Q265 222 282 205 Q300 222 317 205 Q334 222 352 205', petalRing(300,265,10,30,6,0), 'M248 320 L352 320'] },
+      { name: 'Choodi Knuckle Rings', tip: 'Place three ornamental bangle bands along the finger with hanging beads.', steps: [FINGER_OUTLINE, 'M248 165 L352 165 M248 180 L352 180', 'M248 235 L352 235 M248 252 L352 252', 'M248 305 L352 305 M248 322 L352 322', petalRing(300,208,8,22,6,0), `${circle(275,268,4)} ${circle(300,274,5)} ${circle(325,268,4)}`] },
+      { name: 'Classic Leaf Finger Bail', tip: 'Trace a slender vertical vine up the finger and alternate teardrop leaves.', steps: [FINGER_OUTLINE, ...boldArabicVine(300,335,300,125,5), circle(300,115,6)] },
+      { name: 'Crisp Jaali Finger Mesh', tip: 'Frame the middle phalanx with bold borders and draw diagonal criss-cross mesh.', steps: [FINGER_OUTLINE, 'M248 175 L352 175 M248 310 L352 310', diagJaali(248,180,104,125,26), circle(300,138,12)] },
+      { name: 'Mini Lotus Finger Tip', tip: 'Crown the finger with a crisp lotus and twin base wristlets.', steps: [FINGER_OUTLINE, ...lotus(300,165,0.42), 'M248 235 L352 235 M248 250 L352 250'] },
+      { name: 'Spiral Chakra Finger', tip: 'Draw rhythmic spirals down the center of the finger surrounded by fine dots.', steps: [FINGER_OUTLINE, spiral(300,155,2,16), spiral(300,225,2,18), spiral(300,295,2,16), `${circle(272,190,3.5)} ${circle(328,190,3.5)} ${circle(272,260,3.5)} ${circle(328,260,3.5)}`] },
+      { name: 'Chevron Toran Lace', tip: 'Layer pointed V-chevrons down the finger with delicate dot accents.', steps: [FINGER_OUTLINE, 'M248 155 L300 195 L352 155', 'M248 180 L300 220 L352 180', 'M248 235 L300 275 L352 235', 'M248 260 L300 300 L352 260', `${circle(300,145,5)} ${circle(300,242,5)} ${circle(300,322,5)}`] },
+      { name: 'Mini Jhumka Knuckle', tip: 'Create a miniature hanging jhumka bell right on the middle knuckle.', steps: [FINGER_OUTLINE, 'M248 175 L352 175 M248 188 L352 188', 'M270 240 Q300 198 330 240 Z', 'M278 240 L278 278 M300 240 L300 290 M322 240 L322 278', `${circle(278,284,4)} ${circle(300,296,4.5)} ${circle(322,284,4)}`] },
+      { name: 'Kairi Tip Crown', tip: 'Place an upright miniature kairi at the tip with scalloped base bands.', steps: [FINGER_OUTLINE, paisley(300,165,0.55), 'M248 225 L352 225', 'M248 235 Q274 252 300 235 Q326 252 352 235', petalRing(300,290,8,22,6,0)] },
+      { name: 'Marigold Ring Finger', tip: 'Wrap scalloped marigold rings around each finger joint.', steps: [FINGER_OUTLINE, 'M248 170 Q274 152 300 170 Q326 152 352 170', 'M248 240 Q274 222 300 240 Q326 222 352 240', 'M248 310 Q274 292 300 310 Q326 292 352 310', circle(300,205,12)] },
+      { name: 'Pearl Garland Finger Drop', tip: 'Draw draped pearl garlands across the finger with tiny drop beads.', steps: [FINGER_OUTLINE, 'M248 160 Q300 195 352 160', 'M248 220 Q300 255 352 220', 'M248 280 Q300 315 352 280', `${circle(300,192,5)} ${circle(300,252,5)} ${circle(300,312,5)}`] },
+      { name: '5-Finger Coordinated Set', tip: 'Preview how all 5 fingers coordinate with matching floral tips and knuckle rings.', steps: ['M135 330 L135 215 Q160 185 185 215 L185 330', 'M205 330 L205 160 Q232 125 260 160 L260 330', 'M275 330 L275 135 Q302 100 330 135 L330 330', 'M345 330 L345 165 Q372 130 400 165 L400 330', 'M415 330 L415 230 Q440 200 465 230 L465 330', 'M135 235 L185 235 M205 185 L260 185 M275 160 L330 160 M345 190 L400 190 M415 250 L465 250'] }
+    ],
+    backhand: [
+      { name: 'Haathphool Jewelry Chain', tip: 'Draw central back-hand medallion, wrist bracelet, and chains linking to fingers.', steps: [circle(300,235,18), petalRing(300,235,18,48,8,0), 'M185 345 L415 345 M185 362 L415 362', 'M300 283 L300 345', 'M265 198 L215 115 M300 187 L300 95 M335 198 L385 115', `${circle(215,110,8)} ${circle(300,90,9)} ${circle(385,110,8)}`] },
+      { name: 'Indian Back Chakra & Chains', tip: 'Build a 12-petal back-hand mandala anchored by delicate dot chains.', steps: [circle(300,230,15), petalRing(300,230,15,48,8,0), scallopRing(300,230,52,16,10), petalRing(300,230,64,98,12,15), 'M210 345 Q300 315 390 345', 'M300 132 L300 85'] },
+      { name: 'Lotus Bloom Back Hand', tip: 'Draw an open lotus blooming toward the fingers with scalloped wrist arches.', steps: [...lotus(300,220,0.92), 'M205 335 Q300 310 395 335'] },
+      { name: 'Peacock Plume Back Hand', tip: 'Curve a graceful peacock neck across the back hand with layered feather scallops.', steps: ['M220 330 C195 225 255 135 345 155 C405 170 395 250 325 250 C280 250 275 205 310 190', circle(325,208,18), petalRing(325,208,18,40,8,0), 'M230 315 Q300 345 395 320', 'M245 340 Q315 365 405 342'] },
+      { name: 'Kairi & Jhumka Back Motif', tip: 'Combine a central paisley medallion with hanging jhumka drops.', steps: [paisley(300,210,1.0), petalRing(298,225,8,24,6,0), 'M265 280 L265 325 M300 285 L300 340 M335 280 L335 325', `${circle(265,332,5)} ${circle(300,348,6)} ${circle(335,332,5)}`] },
+      { name: 'Rajasthani Diamond Back', tip: 'Outline a sleek diamond frame on the back hand and fill with fine geometric jaali.', steps: ['M300 115 L405 225 L300 335 L195 225 Z', 'M300 140 L380 225 L300 310 L220 225 Z', 'M260 182 L340 268 M340 182 L260 268 M300 140 L300 310 M220 225 L380 225', petalRing(300,225,10,28,8,0), dotRing(300,225,118,16,3.2)] },
+      { name: 'Crescent Back-Hand Garland', tip: 'Sweep a floral garland in a graceful crescent across the back hand.', steps: ['M195 275 Q300 175 405 275', petalRing(245,232,8,26,6,0), petalRing(300,218,10,32,8,12), petalRing(355,232,8,26,6,0), 'M195 292 Q300 198 405 292', dotRing(300,218,42,12,3)] },
+      { name: 'Side-Swept Kairi Bail', tip: 'Draw two interlocking kairis on the outer back hand with trailing leaves.', steps: [paisley(250,260,0.95), paisley(335,185,0.8), petalRing(248,272,8,24,6,0), petalRing(333,195,7,20,6,15), ...boldArabicVine(365,145,435,85,3)] },
+      { name: 'Minimalist Starburst Ring', tip: 'Keep negative space open around a crisp 8-point starburst medallion.', steps: [circle(300,225,14), petalRing(300,225,14,58,8,0), petalRing(300,225,24,44,8,22.5), dotRing(300,225,68,16,3.2), 'M300 155 L300 95'] },
+      { name: 'Festive Toran Back Cuff', tip: 'Connect a wide lace wrist cuff to a pointed festive arch on the back hand.', steps: ['M185 345 L415 345 M185 315 L415 315', jaaliGrid(195,315,210,30,22), 'M225 315 Q245 235 300 185 Q355 235 375 315', petalRing(300,265,10,28,8,0), 'M300 185 L300 120'] },
+      { name: 'Twin Roses & Draped Pearls', tip: 'Draw two layered roses connected by pearl garlands.', steps: [circle(250,260,14), petalRing(250,260,14,42,7,0), circle(345,185,12), petalRing(345,185,12,36,7,15), 'M210 325 Q300 355 390 325', dotRing(250,260,52,12,3)] },
+      { name: 'Traditional Full Back Jaali', tip: 'Cover the back hand in fine jaali framed by double floral borders.', steps: ['M200 340 L200 185 Q300 135 400 185 L400 340 Z', jaaliGrid(208,180,184,152,24), 'M190 340 L410 340 M190 356 L410 356', petalRing(300,255,12,34,8,0), 'M300 158 L300 105'] }
+    ],
+    wrist: [
+      { name: 'Traditional Kangan Cuff', tip: 'Draw parallel kangan borders, fill criss-cross jaali, and add scalloped edges.', steps: ['M130 165 L470 165 M130 182 L470 182', 'M130 265 L470 265 M130 282 L470 282', jaaliGrid(140,182,320,83,28), 'M130 165 Q158 142 186 165 Q214 142 242 165 Q270 142 300 165 Q330 142 358 165 Q386 142 414 165 Q442 142 470 165', 'M130 282 Q158 305 186 282 Q214 305 242 282 Q270 305 300 282 Q330 305 358 282 Q386 305 414 282 Q442 305 470 282'] },
+      { name: 'Scalloped Lace Bracelet', tip: 'Build a delicate lace bracelet with twin floral medallions and hanging drops.', steps: ['M135 195 L465 195 M135 245 L465 245', petalRing(225,220,8,22,8,0), petalRing(300,220,10,25,8,22), petalRing(375,220,8,22,8,0), 'M135 245 Q165 268 195 245 Q225 268 255 245 Q285 268 315 245 Q345 268 375 245 Q405 268 435 245 Q450 260 465 245', `${circle(225,274,4.5)} ${circle(300,276,5)} ${circle(375,274,4.5)}`] },
+      { name: 'Jhumka Latkan Wristlet', tip: 'Draw the wrist band first, then suspend three ornate jhumka bells below.', steps: ['M135 160 L465 160 M135 185 L465 185', 'M175 235 Q210 190 245 235 Z', 'M265 245 Q300 192 335 245 Z', 'M355 235 Q390 190 425 235 Z', 'M210 235 L210 285 M300 245 L300 305 M390 235 L390 285', `${circle(210,293,6)} ${circle(300,313,7)} ${circle(390,293,6)}`] },
+      { name: 'Lotus Row Kalai Band', tip: 'Arrange three blooming lotuses side-by-side along the wrist band.', steps: ['M130 275 L470 275 M130 292 L470 292', ...lotus(195,215,0.55), ...lotus(300,215,0.62), ...lotus(405,215,0.55)] },
+      { name: 'Kairi Parade Wrist Cuff', tip: 'Repeat tilted kairis inside a bold double-lined wrist cuff.', steps: ['M130 155 L470 155 M130 285 L470 285', paisley(195,220,0.65), paisley(300,220,0.65), paisley(405,220,0.65), 'M130 142 L470 142 M130 298 L470 298'] },
+      { name: 'Draped Pearl & Chandelier', tip: 'Sweep double pearl swags across the wrist with central teardrop drops.', steps: ['M130 175 L470 175', 'M130 175 Q215 245 300 175 Q385 245 470 175', 'M130 192 Q215 268 300 192 Q385 268 470 192', 'M215 225 L215 275 M300 192 L300 265 M385 225 L385 275', `${circle(215,283,6)} ${circle(300,273,6.5)} ${circle(385,283,6)}`] },
+      { name: 'Zigzag Chevron Kalai', tip: 'Draw bold parallel chevron zigzags around the wrist with inner dot accents.', steps: ['M130 165 L470 165 M130 275 L470 275', 'M130 220 L185 175 L240 220 L300 175 L360 220 L415 175 L470 220', 'M130 242 L185 197 L240 242 L300 197 L360 242 L415 197 L470 242', `${circle(185,228,4.5)} ${circle(300,228,4.5)} ${circle(415,228,4.5)}`, `${circle(240,188,4.5)} ${circle(360,188,4.5)}`] },
+      { name: 'Spiral Vine Wrist Wrap', tip: 'Wrap a continuous floral vine horizontally across the wrist.', steps: ['M130 225 Q215 185 300 225 Q385 265 470 225', petalRing(200,205,7,22,6,0), petalRing(300,225,8,25,6,15), petalRing(400,245,7,22,6,0), 'M130 275 L470 275'] },
+      { name: 'Temple Arch Wrist Border', tip: 'Draw a row of mini temple domes crowned with fine kalash spires.', steps: ['M130 275 L470 275 M130 290 L470 290', 'M145 275 Q175 195 210 175 Q245 195 275 275', 'M235 275 Q265 195 300 175 Q335 195 365 275', 'M325 275 Q355 195 390 175 Q425 195 455 275', `${circle(210,164,5)} ${circle(300,164,5)} ${circle(390,164,5)}`] },
+      { name: 'Mirror Diamond Wristlet', tip: 'Link connected mirror diamonds along the wrist with dot borders.', steps: ['M130 165 L470 165 M130 275 L470 275', 'M150 220 L200 175 L250 220 L200 265 Z', 'M250 220 L300 175 L350 220 L300 265 Z', 'M350 220 L400 175 L450 220 L400 265 Z', `${circle(200,220,8)} ${circle(300,220,8)} ${circle(400,220,8)}`] },
+      { name: 'Peacock Pair Wrist Band', tip: 'Face two symmetrical peacocks toward a central floral emblem.', steps: ['M130 280 L470 280', petalRing(300,225,8,26,8,0), 'M265 245 C225 245 195 195 225 165 C245 150 265 175 250 195', 'M335 245 C375 245 405 195 375 165 C355 150 335 175 350 195', 'M155 255 Q205 275 255 260 M445 255 Q395 275 345 260'] },
+      { name: 'Gajra Floral Wristlet', tip: 'Create a classic Indian jasmine gajra cuff with hanging floral tassels.', steps: ['M140 190 L460 190 M140 230 L460 230', dotRing(220,210,12,8,3.5), dotRing(300,210,12,8,3.5), dotRing(380,210,12,8,3.5), 'M220 230 L220 280 M300 230 L300 295 M380 230 L380 280', `${circle(220,286,5)} ${circle(300,302,6)} ${circle(380,286,5)}`] }
+    ]
+  }
+};
+
+// Clone Indian templates with style-tailored stroke weights & titles for Pakistani, Arabic, Turkish, Bridal, Party
+['Pakistani', 'Arabic', 'Turkish', 'Bridal Special', 'Party Special'].forEach(st => {
+  const base = M1_STYLE_DATA['Indian'];
+  const sw = st === 'Arabic' ? 5.6 : (st === 'Pakistani' || st === 'Bridal Special' ? 3.8 : 4.4);
+  M1_STYLE_DATA[st] = {
+    strokeWidth: sw,
+    hatheli: base.hatheli.map((d, i) => ({ ...d, name: `${st} Palm #${i+1}: ${d.name.replace(/^Indian\s+/i,'')}` })),
+    fingers: base.fingers.map((d, i) => ({ ...d, name: `${st} Finger #${i+1}: ${d.name}` })),
+    backhand: base.backhand.map((d, i) => ({ ...d, name: `${st} Back #${i+1}: ${d.name.replace(/^Indian\s+/i,'')}` })),
+    wrist: base.wrist.map((d, i) => ({ ...d, name: `${st} Wrist #${i+1}: ${d.name}` }))
+  };
+});
+
+const M1_CATEGORIES = [
+  { key: 'hatheli', title: 'Hatheli (Palm) Designs' },
+  { key: 'fingers', title: 'Fingers & Tips Designs' },
+  { key: 'backhand', title: 'Back Hand Designs' },
+  { key: 'wrist', title: 'Wrist & Bail Designs' }
+];
+
+/* Harmonium Engine */
 let audioCtx = null, musicTimer = null, musicEnabled = true, noteStep = 0;
 const HARMONIUM_MELODY = [
   { note: 261.63, bass: 130.81, dur: 0.55 }, { note: 293.66, bass: 130.81, dur: 0.55 },
@@ -379,7 +745,6 @@ const HARMONIUM_MELODY = [
   { note: 392.00, bass: 196.00, dur: 0.70 }, { note: 329.63, bass: 164.81, dur: 0.55 },
   { note: 293.66, bass: 146.83, dur: 0.55 }, { note: 261.63, bass: 130.81, dur: 0.90 }
 ];
-
 function playHarmoniumNote(freq, bassFreq, durationSec) {
   if (!audioCtx || !musicEnabled) return;
   const now = audioCtx.currentTime;
@@ -387,27 +752,19 @@ function playHarmoniumNote(freq, bassFreq, durationSec) {
   const filter = audioCtx.createBiquadFilter(), gain = audioCtx.createGain();
   osc1.type = 'sawtooth'; osc2.type = 'triangle'; bassOsc.type = 'sine';
   osc1.frequency.setValueAtTime(freq, now); osc2.frequency.setValueAtTime(freq * 1.0035, now); bassOsc.frequency.setValueAtTime(bassFreq, now);
-  filter.type = 'lowpass'; filter.frequency.setValueAtTime(920, now); filter.Q.setValueAtTime(1.2, now);
+  filter.type = 'lowpass'; filter.frequency.setValueAtTime(920, now);
   gain.gain.setValueAtTime(0.0008, now); gain.gain.linearRampToValueAtTime(0.055, now + 0.08);
-  gain.gain.setValueAtTime(0.048, now + durationSec * 0.75); gain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec + 0.18);
+  gain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec + 0.18);
   osc1.connect(filter); osc2.connect(filter); bassOsc.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
   osc1.start(now); osc2.start(now); bassOsc.start(now);
   const stopTime = now + durationSec + 0.22;
   osc1.stop(stopTime); osc2.stop(stopTime); bassOsc.stop(stopTime);
 }
-
-function syncMusicButtons() {
-  [$('musicToggleBtn'), $('alb_musicToggleBtn')].forEach(btn => {
-    if (!btn) return;
-    btn.textContent = musicEnabled ? '🎹 Harmonium: ON' : '🔇 Harmonium: OFF';
-    btn.classList.toggle('muted', !musicEnabled);
-  });
-}
-
 function startHarmoniumMusic() {
   stopHarmoniumMusic();
-  syncMusicButtons();
   if (!musicEnabled) return;
+  $('m1MusicBtn').textContent = '🎹 Harmonium: ON';
+  $('m1MusicBtn').classList.remove('muted');
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -422,272 +779,38 @@ function startHarmoniumMusic() {
   }
   stepMelody();
 }
-
 function stopHarmoniumMusic() {
   if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; }
 }
 
-[$('musicToggleBtn'), $('alb_musicToggleBtn')].forEach(btn => {
-  btn.onclick = () => {
-    musicEnabled = !musicEnabled;
-    if (musicEnabled) startHarmoniumMusic();
-    else { stopHarmoniumMusic(); syncMusicButtons(); }
-  };
-});
+let m1Style = 'Indian', m1Cat = 'hatheli', m1Idx = 0;
 
-/* =========================================================
-   PART 1: FULL-HAND & COMPLETE DULHAN ALBUM ENGINE
-   ========================================================= */
-const ALB_HAND_OUTLINE = `
-  M148 535 L148 432 C128 405 106 368 80 326 C66 304 82 282 102 296 C118 308 130 330 139 348
-  L137 212 C137 186 163 186 164 212 L168 292 L175 142 C176 114 203 114 204 142 L206 284
-  L217 118 C219 88 246 88 247 118 L246 284 L258 148 C260 120 285 122 284 150 L278 298
-  L294 210 C298 185 321 189 318 216 L298 362 C292 402 278 422 272 435 L272 535 Z
-`;
-
-const WRIST_BELT_HEAVY = [
-  { zoneLabel: 'Zone I · Heavy Dulhan Wrist Belt', tip: 'Step 1: Draw triple parallel wrist borders topped with bridal crown leaves.', d: `M148 432 L272 432 M148 442 L272 442 M148 486 L272 486 M148 496 L272 496 M148 518 L272 518 ${petalRing(175,507,2,8,6,0)} ${petalRing(210,507,2,9,6,0)} ${petalRing(245,507,2,8,6,0)}` },
-  { zoneLabel: 'Zone I · Heavy Dulhan Wrist Belt', tip: 'Step 2: Fill the central wrist belt with three bridal rosettes and fine lattice.', d: `${circle(176,464,7)} ${petalRing(176,464,7,18,8,0)} ${circle(210,464,8)} ${petalRing(210,464,8,20,8,22)} ${circle(244,464,7)} ${petalRing(244,464,7,18,8,0)} M148 442 L162 486 M272 442 L258 486` },
-  { zoneLabel: 'Zone I · Heavy Dulhan Wrist Belt', tip: 'Step 3: Lock the wrist-to-palm edge with scalloped lace arches.', d: `M148 432 Q163 420 179 432 Q194 420 210 432 Q225 420 241 432 Q256 420 272 432 ${circle(163,424,2)} ${circle(194,424,2)} ${circle(225,424,2)} ${circle(256,424,2)}` }
-];
-
-const FINGER_SLEEVES_WITH_BRUSH_CAPS = [
-  { zoneLabel: 'Zone IV · Full Dulhan Finger Sleeves', tip: 'Step 7: Divide all five fingers and thumb into three ornate bridal ring tiers.', d: 'M98 336 L120 322 M106 348 L128 334 M138 268 L166 268 M138 242 L164 242 M175 248 L205 248 M175 212 L204 212 M176 182 L203 182 M217 244 L246 244 M217 204 L246 204 M218 168 L246 168 M258 248 L283 248 M258 212 L283 212 M259 184 L283 184 M293 272 L316 272 M294 246 L316 246' },
-  { zoneLabel: 'Zone IV · Full Dulhan Finger Sleeves', tip: 'Step 8: Fill every finger tier with criss-cross lattice and miniature lotus motifs.', d: `M140 268 L164 290 M164 268 L140 290 M176 248 L204 278 M204 248 L176 278 M218 244 L246 278 M246 244 L218 278 M258 248 L282 278 M282 248 L258 278 ${petalRing(151,255,2.5,8,6,0)} ${petalRing(190,230,3,9,6,0)} ${petalRing(232,224,3,10,6,0)} ${petalRing(271,230,3,9,6,0)} ${petalRing(305,258,2.5,7.5,6,0)}` },
-  { zoneLabel: 'Zone IV · Brush-Paint Alta Fingertips', tip: 'Step 9: Paint solid dark maroon alta caps across all fingertips & thumb with the henna brush!', isBrush: true, d: 'M85 316 Q76 294 106 303 Z M139 222 Q150 188 163 222 Z M176 160 Q190 116 203 160 Z M218 138 Q232 90 246 138 Z M259 163 Q271 122 283 163 Z M295 222 Q306 188 317 222 Z' }
-];
-
-const STD_WRIST = [{ zoneLabel: 'Zone I · Wrist Kangan Cuff', tip: 'Step 1: Draw parallel wrist kangan borders and diagonal lattice.', d: 'M148 438 L272 438 M148 484 L272 484 M154 438 L188 484 M188 438 L222 484 M222 438 L256 484 M188 438 L154 484 M222 438 L188 484 M256 438 L222 484' }];
-const STD_FINGERS = [
-  { zoneLabel: 'Zone IV · Finger Knuckles', tip: 'Step 5: Draw knuckle bangle rings and floral centers on each finger.', d: `M138 258 L165 258 M175 215 L204 215 M217 198 L246 198 M258 218 L283 218 M293 262 L315 262 ${circle(151,240,4)} ${circle(190,192,4.5)} ${circle(232,174,4.5)} ${circle(271,196,4.5)} ${circle(305,244,3.8)}` },
-  { zoneLabel: 'Zone IV · Brush-Paint Alta Tips', tip: 'Step 6: Paint solid dark alta caps across the fingertips & thumb.', isBrush: true, d: 'M85 316 Q76 294 106 303 Z M139 222 Q150 188 163 222 Z M176 160 Q190 116 203 160 Z M218 138 Q232 90 246 138 Z M259 163 Q271 122 283 163 Z M295 222 Q306 188 317 222 Z' }
-];
-
-const ALBUM_SECTIONS = [
-  {
-    style: 'Indian', title: 'Indian Mehendi — Full-Hand & Complete Full Dulhan',
-    designs: [
-      { style: 'Indian', isDulhan: true, title: 'Complete Indian Full Dulhan (Rose Bouquet & Jaal)', strokes: [...WRIST_BELT_HEAVY, { zoneLabel: 'Zone II · Layered Bridal Rose Cluster', tip: 'Step 4: Draw the layered central rose surrounded by blooming side roses.', d: `${circle(214,352,9)} ${petalRing(214,352,9,28,10,0)} ${circle(182,378,7)} ${petalRing(182,378,7,20,8,0)} ${circle(246,382,7)} ${petalRing(246,382,7,20,8,20)}` }, { zoneLabel: 'Zone III · Curved Paisley & Side Jaal', tip: 'Step 5: Sweep curved paisley arches around the roses and fill side spaces with jaal.', d: 'M158 318 Q214 282 272 318 M152 345 L182 312 M280 345 L248 312 M138 352 L110 328 M126 362 L98 338' }, ...FINGER_SLEEVES_WITH_BRUSH_CAPS] },
-      { style: 'Indian', isDulhan: false, title: 'Indian Royal Chakra & Kairi Hand', strokes: [...STD_WRIST, { zoneLabel: 'Zone II · Surya Palm Mandala', tip: 'Step 2: Draw the central Surya mandala with scalloped lace and pearl dots.', d: `${circle(216,362,10)} ${petalRing(216,362,10,38,12,0)} ${scallopRing(216,362,42,16,8)} ${dotRing(216,362,56,18,2)}` }, ...STD_FINGERS] },
-      { style: 'Indian', isDulhan: false, title: 'Sacred Lotus & Jhumka Chandelier Hand', strokes: [...STD_WRIST, { zoneLabel: 'Zone II · Central Bridal Lotus', tip: 'Step 2: Draw the sacred lotus blooming across the center of the palm.', d: `M216 398 Q196 355 216 312 Q236 355 216 398 Z M206 396 Q172 362 182 325 Q202 345 208 392 M226 396 Q260 362 250 325 Q230 345 224 392` }, ...STD_FINGERS] }
-    ]
-  },
-  {
-    style: 'Pakistani', title: 'Pakistani Mehendi — Full-Hand & Complete Full Dulhan',
-    designs: [
-      { style: 'Pakistani', isDulhan: true, title: 'Complete Pakistani Full Dulhan (Diamond Carpet & Jaal)', strokes: [...WRIST_BELT_HEAVY, { zoneLabel: 'Zone II · Central Floral Diamond Medallion', tip: 'Step 4: Draw the nested Pakistani diamond frame in the center palm with a 10-petal flower.', d: `M216 306 L274 364 L216 422 L158 364 Z M216 322 L258 364 L216 406 L174 364 Z ${circle(216,364,8)} ${petalRing(216,364,8,24,10,0)}` }, ...FINGER_SLEEVES_WITH_BRUSH_CAPS] },
-      { style: 'Pakistani', isDulhan: false, title: 'Lahori Khafif Mehrab & Jaal Hand', strokes: [...STD_WRIST, { zoneLabel: 'Zone II · Pointed Mughal Mehrab', tip: 'Step 2: Draw the pointed Mughal arch filled with Pakistani diagonal lattice.', d: `M156 424 L156 346 Q156 296 216 268 Q276 296 276 346 L276 424 Z M172 325 L260 412 M260 325 L172 412` }, ...STD_FINGERS] }
-    ]
-  },
-  {
-    style: 'Arabic', title: 'Arabic Mehendi — Full-Hand & Complete Full Dulhan',
-    designs: [
-      { style: 'Arabic', isDulhan: true, title: 'Complete Arabian Full Dulhan (Cascading Rose & Pearl Drops)', strokes: [{ zoneLabel: 'Zone I · Arabian Rose Wristlet', tip: 'Step 1: Draw the bold layered Arabian rose anchored on the wrist with leafy sprays.', d: `${circle(210,462,9)} ${petalRing(210,462,9,26,8,0)} M162 442 Q185 432 210 436 Q235 432 258 442` }, { zoneLabel: 'Zone II · Diagonal Khaleeji Rose Bouquet', tip: 'Step 2: Sweep three layered Gulf roses diagonally from the thumb base to the upper palm.', d: `${circle(188,392,7)} ${petalRing(188,392,7,20,8,0)} ${circle(220,348,9)} ${petalRing(220,348,9,26,8,15)} ${circle(254,312,7)} ${petalRing(254,312,7,18,8,0)}` }, ...FINGER_SLEEVES_WITH_BRUSH_CAPS] },
-      { style: 'Arabic', isDulhan: false, title: 'Khaleeji Bold Gulf Rose & Vine Hand', strokes: [{ zoneLabel: 'Zone I · Outer Wrist Rose', tip: 'Step 1: Draw a bold Gulf rose anchored at the outer wrist.', d: `${circle(172,448,8)} ${petalRing(172,448,8,28,6,0)}` }, ...STD_FINGERS] }
-    ]
-  },
-  {
-    style: 'Turkish', title: 'Turkish Mehendi — Full-Hand & Complete Full Dulhan',
-    designs: [
-      { style: 'Turkish', isDulhan: true, title: 'Complete Turkish Full Dulhan (Concentric Chakra & Pearl Drops)', strokes: [...WRIST_BELT_HEAVY, { zoneLabel: 'Zone II · Intricate Concentric Chakra', tip: 'Step 4: Build the multi-layered Ottoman mandala with triple concentric beaded rings.', d: `${circle(216,364,7)} ${circle(216,364,16)} ${circle(216,364,26)} ${petalRing(216,364,26,44,16,0)} ${circle(216,364,47)} ${scallopRing(216,364,47,20,7)}` }, ...FINGER_SLEEVES_WITH_BRUSH_CAPS] },
-      { style: 'Turkish', isDulhan: false, title: 'Ottoman Seljuk 8-Point Star Hand', strokes: [...STD_WRIST, { zoneLabel: 'Zone II · Seljuk 8-Pointed Star', tip: 'Step 2: Construct the 8-pointed Seljuk star in the center of the palm.', d: `${pointedStarRing(216,365,24,50,8,0)} ${circle(216,365,16)}` }, ...STD_FINGERS] }
-    ]
-  }
-];
-
-function buildRealAiShowcaseUri(design) {
-  const lineStrokes = design.strokes.filter(s => !s.isBrush).map(s => s.d).join(' ');
-  const brushStrokes = design.strokes.filter(s => s.isBrush).map(s => s.d).join(' ');
-  const sw = design.isDulhan ? '2.35' : '2.6';
-  const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="560" viewBox="35 65 340 490">
-    <defs>
-      <radialGradient id="studioBg" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="#fbf3e6"/><stop offset="65%" stop-color="#e7d4b7"/><stop offset="100%" stop-color="#cbb18c"/></radialGradient>
-      <linearGradient id="warmSkin" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#eab991"/><stop offset="50%" stop-color="#d89d72"/><stop offset="100%" stop-color="#bc7d54"/></linearGradient>
-    </defs>
-    <rect x="35" y="65" width="340" height="490" fill="url(#studioBg)"/>
-    <path d="${ALB_HAND_OUTLINE}" fill="url(#warmSkin)" stroke="#b3744c" stroke-width="1.8"/>
-    <g stroke="#48130a" fill="none" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"><path d="${lineStrokes}"/></g>
-    <g fill="#420e07" opacity="0.95"><path d="${brushStrokes}"/></g>
-    <rect x="142" y="520" width="136" height="14" rx="7" fill="#d4af61" stroke="#8a6422" stroke-width="1.5"/>
-  </svg>`;
-  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svgStr);
-}
-
-function buildBlueprintSvgMarkup(design) {
-  const linePaths = design.strokes.filter(s => !s.isBrush).map(s => s.d).join(' ');
-  const brushPaths = design.strokes.filter(s => s.isBrush).map(s => s.d).join(' ');
-  const sw = design.isDulhan ? '2.2' : '2.5';
-  return `<svg viewBox="45 78 330 470" xmlns="${NS}">
-    <path d="${ALB_HAND_OUTLINE}" fill="#f9efe0" stroke="#cbb494" stroke-width="2.2"/>
-    <path d="${linePaths}" fill="none" stroke="#5a281e" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="${brushPaths}" fill="#48130a" opacity="0.92"/>
-  </svg>`;
-}
-
-let albSecIdx = 0, albDesIdx = 0, albMode = 'ailook', albAnimId = null;
-function stopAlbAnim() { if (albAnimId) { cancelAnimationFrame(albAnimId); albAnimId = null; } }
-
-function renderAlbRows() {
-  const root = $('alb_albumRowsView'); root.innerHTML = '';
-  ALBUM_SECTIONS.forEach((sec, sIdx) => {
-    const row = document.createElement('div'); row.className = 'category-row';
-    row.innerHTML = `<div class="row-head"><div><strong>${sec.title}</strong><small>· ${sec.designs.length} designs (swipe →)</small></div><div class="row-controls"><button type="button">←</button><button type="button">→</button></div></div><div class="rail-wrap"><div class="design-rail"></div></div>`;
-    const rail = row.querySelector('.design-rail');
-    sec.designs.forEach((design, dIdx) => {
-      const aiUri = buildRealAiShowcaseUri(design), bpSvg = buildBlueprintSvgMarkup(design);
-      const card = document.createElement('button'); card.type = 'button';
-      card.className = 'design-card' + (design.isDulhan ? ' is-dulhan' : '');
-      card.innerHTML = `${design.isDulhan ? '<span class="dulhan-tag">♛ FULL DULHAN</span>' : ''}<div class="split-art"><div class="split-half"><img src="${aiUri}" alt="${design.title}"><span class="mini-label">📷 AI Look</span></div><div class="split-half">${bpSvg}<span class="mini-label bp">📐 Blueprint</span></div></div><strong>${design.title}</strong><small>Tap for AI Look, Blueprint & Music →</small>`;
-      card.onclick = () => openAlbStudio(sIdx, dIdx, 'ailook');
-      rail.appendChild(card);
-    });
-    const [bL, bR] = row.querySelectorAll('.row-controls button');
-    bL.onclick = () => rail.scrollBy({ left: -rail.clientWidth * 0.75, behavior: 'smooth' });
-    bR.onclick = () => rail.scrollBy({ left: rail.clientWidth * 0.75, behavior: 'smooth' });
-    root.appendChild(row);
-  });
-}
-
-function showAlbSubView(view) {
-  $('alb_albumRowsView').style.display = view === 'album' ? 'block' : 'none';
-  $('alb_studioView').style.display = view === 'studio' ? 'block' : 'none';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function openAlbStudio(sIdx, dIdx, mode = 'ailook') {
-  stopAlbAnim(); albSecIdx = sIdx; albDesIdx = dIdx;
-  const design = ALBUM_SECTIONS[sIdx].designs[dIdx];
-  $('alb_studioTag').textContent = `${design.style.toUpperCase()} · ${design.isDulhan ? 'COMPLETE FULL DULHAN' : 'FULL-HAND'}`;
-  $('alb_studioHeading').textContent = design.title;
-  $('alb_realAiImg').src = buildRealAiShowcaseUri(design);
-  startHarmoniumMusic(); showAlbSubView('studio'); setAlbMode(mode);
-}
-
-function setAlbMode(mode) {
-  stopAlbAnim(); albMode = mode;
-  const design = ALBUM_SECTIONS[albSecIdx].designs[albDesIdx];
-  $('alb_tabAiLook').classList.toggle('active', mode === 'ailook');
-  $('alb_tabBlueprint').classList.toggle('active', mode === 'blueprint');
-  $('alb_rightSpeedRail').style.display = mode === 'animate' ? 'flex' : 'none';
-
-  if (mode === 'ailook') {
-    $('alb_singleAiBox').style.display = 'flex'; $('alb_singleSvgBox').style.display = 'none';
-    $('alb_stageLabel').textContent = 'AI Look'; $('alb_hudZoneBadge').textContent = design.isDulhan ? `♛ ${design.style} Full Dulhan` : `${design.style} AI Look`;
-    $('alb_tipText').textContent = 'Tap Blueprint above to see the sketch, or Learn With Animation below.'; $('alb_progressPct').textContent = 'AI LOOK';
-  } else if (mode === 'blueprint') {
-    $('alb_singleAiBox').style.display = 'none'; $('alb_singleSvgBox').style.display = 'flex';
-    $('alb_stageLabel').textContent = 'Blueprint'; $('alb_hudZoneBadge').textContent = '📐 Full-Hand Blueprint';
-    $('alb_tipText').textContent = 'Tap AI Look to view finished stain, or Learn With Animation below.'; $('alb_progressPct').textContent = 'BLUEPRINT';
-    renderAlbStaticBp(design);
-  } else {
-    $('alb_singleAiBox').style.display = 'none'; $('alb_singleSvgBox').style.display = 'flex';
-    runAlbAnim(design);
-  }
-}
-
-function renderAlbStaticBp(design) {
-  const svg = $('alb_fullHandSvg'); svg.innerHTML = '';
-  const sw = design.isDulhan ? '2.4' : '2.7';
-  const base = document.createElementNS(NS, 'path'); base.setAttribute('d', ALB_HAND_OUTLINE); base.setAttribute('fill', '#f9efe0'); base.setAttribute('stroke', '#cbb494'); base.setAttribute('stroke-width', '2.5'); svg.appendChild(base);
-  design.strokes.forEach(s => {
-    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', s.d);
-    if (s.isBrush) { p.setAttribute('fill', '#48130a'); p.setAttribute('stroke', '#48130a'); p.setAttribute('stroke-width', '1.5'); p.setAttribute('opacity', '0.92'); }
-    else { p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#5a281e'); p.setAttribute('stroke-width', sw); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); }
-    svg.appendChild(p);
-  });
-}
-
-function runAlbAnim(design) {
-  stopAlbAnim(); const svg = $('alb_fullHandSvg'); svg.innerHTML = '';
-  const sw = design.isDulhan ? '2.4' : '2.7';
-  const base = document.createElementNS(NS, 'path'); base.setAttribute('d', ALB_HAND_OUTLINE); base.setAttribute('fill', '#f9efe0'); base.setAttribute('stroke', '#cbb494'); base.setAttribute('stroke-width', '2.5'); svg.appendChild(base);
-  const pathEls = design.strokes.map(s => {
-    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', s.d);
-    if (s.isBrush) { p.setAttribute('fill', '#48130a'); p.setAttribute('fill-opacity', '0'); p.setAttribute('stroke', '#48130a'); p.setAttribute('stroke-width', '2'); }
-    else { p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#5a281e'); p.setAttribute('stroke-width', sw); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); }
-    svg.appendChild(p); const len = p.getTotalLength() || 1; p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
-    return { el: p, len, isBrush: !!s.isBrush, zoneLabel: s.zoneLabel, tip: s.tip };
-  });
-  const tool = document.createElementNS(NS, 'g'); tool.innerHTML = `<polygon id="alb_cone" points="0,0 13,-34 24,-23" fill="#103d32" stroke="#c9a45e" stroke-width="1.5"/><circle cx="0" cy="0" r="3.5" fill="#7c3f37"/>`; svg.appendChild(tool);
-  let idx = 0, drawn = 0, last = null;
-  function tick(now) {
-    if (!last) last = now; const dt = (now - last) / 1000; last = now;
-    if (idx >= pathEls.length) { $('alb_stageLabel').textContent = `Completed (${pathEls.length} steps)`; $('alb_hudZoneBadge').textContent = 'Full-Hand Complete'; $('alb_tipText').textContent = 'Complete! Tap Learn With Animation to replay or Next Design →.'; $('alb_progressPct').textContent = '100%'; tool.style.display = 'none'; return; }
-    const speed = Number($('alb_speed').value) || 0.3, cur = pathEls[idx], px = Math.max(95, cur.len * 0.45) * speed;
-    drawn += px * dt; $('alb_hudZoneBadge').textContent = cur.zoneLabel; $('alb_tipText').textContent = cur.tip;
-    const poly = $('alb_cone'); if (poly) poly.setAttribute('fill', cur.isBrush ? '#7c3f37' : '#103d32');
-    const prog = Math.min(1, drawn / cur.len); cur.el.style.strokeDashoffset = cur.len * (1 - prog);
-    if (cur.isBrush) cur.el.setAttribute('fill-opacity', (prog * 0.94).toFixed(2));
-    try { const ptAt = cur.el.getPointAtLength(cur.len * prog); tool.setAttribute('transform', `translate(${ptAt.x.toFixed(1)}, ${ptAt.y.toFixed(1)})`); } catch (e) {}
-    $('alb_stageLabel').textContent = cur.isBrush ? `Step ${idx + 1}/${pathEls.length} — Brush Alta Caps...` : `Step ${idx + 1}/${pathEls.length} — Drawing...`;
-    $('alb_progressPct').textContent = `${Math.round(((idx + prog) / pathEls.length) * 100)}%`;
-    if (prog >= 1) { idx++; drawn = 0; }
-    albAnimId = requestAnimationFrame(tick);
-  }
-  albAnimId = requestAnimationFrame(tick);
-}
-
-$('alb_tabAiLook').onclick = () => setAlbMode('ailook');
-$('alb_tabBlueprint').onclick = () => setAlbMode('blueprint');
-$('alb_learnAnimBtn').onclick = () => setAlbMode('animate');
-$('alb_speed').oninput = e => { $('alb_speedValue').textContent = `${Number(e.target.value).toFixed(1)}×`; };
-$('alb_nextDesignBtn').onclick = () => { const list = ALBUM_SECTIONS[albSecIdx].designs; openAlbStudio(albSecIdx, (albDesIdx + 1) % list.length, albMode); };
-function backToAlbList() { stopAlbAnim(); stopHarmoniumMusic(); showAlbSubView('album'); }
-$('alb_returnTopBtn').onclick = backToAlbList;
-$('alb_returnBottomBtn').onclick = backToAlbList;
-
-/* =========================================================
-   PART 2: REGIONAL STYLE & MOTIF STUDIO ENGINE
-   ========================================================= */
-const MOTIF_CATEGORIES = [
-  { key: 'hatheli', title: 'Hatheli (Palm) Designs' },
-  { key: 'fingers', title: 'Fingers & Tips Designs' },
-  { key: 'backhand', title: 'Back Hand Designs' },
-  { key: 'wrist', title: 'Wrist & Bail Designs' }
-];
-const MOTIF_STYLES = ['Indian', 'Pakistani', 'Arabic', 'Turkish', 'Bridal Special', 'Party Special'];
-
-function buildStyleCatalog(style) {
-  const sIdx = MOTIF_STYLES.indexOf(style);
-  const rotBase = sIdx * 11;
-  const sw = style === 'Arabic' ? 5.6 : (style === 'Bridal Special' ? 3.8 : 4.3);
-  const buildCat = (label, rOut) => Array.from({ length: 12 }, (_, i) => {
-    const num = i + 1;
-    const cx = 300, cy = 220;
-    const rIn = 12 + (i % 3) * 6;
-    const rOuter = rOut + (i % 4) * 14;
-    const count = 6 + (i % 7);
-    const steps = [
-      circle(cx, cy, rIn),
-      petalRing(cx, cy, rIn, rOuter, count, rotBase + i * 6),
-      i % 2 === 0 ? scallopRing(cx, cy, rOuter + 6, count * 2, 10) : pointedStarRing(cx, cy, rOuter - 8, rOuter + 18, count, rotBase),
-      dotRing(cx, cy, rOuter + 28, 16, 3.2)
-    ];
-    return { name: `${style} ${label} #${num}`, tip: `Drawing ${style} ${label} #${num} step by step.`, steps };
-  });
-  return {
-    strokeWidth: sw,
-    hatheli: buildCat('Hatheli', 58),
-    fingers: buildCat('Finger', 42),
-    backhand: buildCat('Back Hand', 62),
-    wrist: buildCat('Wrist Band', 48)
-  };
-}
-
-let mStyle = 'Indian', mCat = 'hatheli', mIdx = 0, mAnimId = null;
-function stopMotifAnim() { if (mAnimId) { cancelAnimationFrame(mAnimId); mAnimId = null; } }
-function showMotifSubView(v) { ['styles', 'collection', 'lesson'].forEach(id => { $(id).style.display = id === v ? 'block' : 'none'; }); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-
-function renderMotifCollection() {
-  const container = $('categoryRows'); container.innerHTML = ''; const styleObj = buildStyleCatalog(mStyle);
-  MOTIF_CATEGORIES.forEach(cat => {
-    const list = styleObj[cat.key], row = document.createElement('div'); row.className = 'category-row';
-    row.innerHTML = `<div class="row-head"><div><strong>${cat.title}</strong><small>· ${list.length} authentic ${mStyle} designs (swipe or scroll →)</small></div><div class="row-controls"><button type="button">←</button><button type="button">→</button></div></div><div class="rail-wrap"><div class="design-rail"></div></div>`;
+function renderM1Collection() {
+  const container = $('m1CategoryRows');
+  container.innerHTML = '';
+  const styleObj = M1_STYLE_DATA[m1Style];
+  M1_CATEGORIES.forEach(cat => {
+    const list = styleObj[cat.key];
+    const row = document.createElement('div');
+    row.className = 'category-row';
+    row.innerHTML = `
+      <div class="row-head">
+        <div><strong>${cat.title}</strong><small>· ${list.length} designs</small></div>
+        <div class="row-controls">
+          <button type="button">←</button>
+          <button type="button">→</button>
+        </div>
+      </div>
+      <div class="rail-wrap"><div class="design-rail"></div></div>
+    `;
     const rail = row.querySelector('.design-rail');
     list.forEach((item, idx) => {
-      const card = document.createElement('button'); card.type = 'button'; card.className = 'design-card';
-      card.innerHTML = `<div class="design-art"><svg viewBox="115 70 370 300" xmlns="${NS}">${item.steps.map(d => `<path d="${d}" fill="none" stroke="#6d3327" stroke-width="${styleObj.strokeWidth}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg></div><strong>${item.name}</strong><small>Learn Step-by-Step →</small>`;
-      card.onclick = () => openMotifLesson(cat.key, idx);
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'design-card';
+      const thumb = `<svg viewBox="115 70 370 300" xmlns="${NS}">${item.steps.map(d => `<path d="${d}" fill="none" stroke="#6d3327" stroke-width="${styleObj.strokeWidth}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>`;
+      card.innerHTML = `<div class="design-art">${thumb}</div><strong>${item.name}</strong><small>Learn Step-by-Step →</small>`;
+      card.onclick = () => openM1Lesson(cat.key, idx);
       rail.appendChild(card);
     });
     const [bL, bR] = row.querySelectorAll('.row-controls button');
@@ -697,98 +820,381 @@ function renderMotifCollection() {
   });
 }
 
-function openMotifLesson(catKey, idx) {
-  mCat = catKey; mIdx = idx;
-  const styleObj = buildStyleCatalog(mStyle), catObj = MOTIF_CATEGORIES.find(c => c.key === catKey), design = styleObj[catKey][idx];
-  $('lessonCatTag').textContent = `${catObj.title.toUpperCase()} · ${idx + 1} OF ${styleObj[catKey].length}`;
-  $('lessonHeading').textContent = design.name; $('styleBadge').textContent = `${mStyle} Style`; $('tipText').textContent = design.tip;
-  startHarmoniumMusic(); showMotifSubView('lesson'); runMotifAnim(design, styleObj.strokeWidth);
+function openM1Lesson(catKey, index) {
+  m1Cat = catKey; m1Idx = index;
+  const styleObj = M1_STYLE_DATA[m1Style];
+  const catObj = M1_CATEGORIES.find(c => c.key === catKey);
+  const design = styleObj[catKey][index];
+  $('m1LessonCatTag').textContent = `${catObj.title.toUpperCase()} · ${index + 1} OF 12`;
+  $('m1LessonHeading').textContent = design.name;
+  $('m1StyleBadge').textContent = `${m1Style} Style`;
+  $('m1TipText').textContent = design.tip;
+  navigateTo('m1LessonView');
+  startHarmoniumMusic();
+  playM1Animation(design, styleObj.strokeWidth);
 }
 
-function runMotifAnim(design, sw = 4.6) {
-  stopMotifAnim(); const svg = $('lessonSvg'); svg.innerHTML = '';
-  const pathEls = design.steps.map(d => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#5a281e'); p.setAttribute('stroke-width', sw); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); svg.appendChild(p); const len = p.getTotalLength() || 1; p.style.strokeDasharray = len; p.style.strokeDashoffset = len; return { el: p, len }; });
-  const cone = document.createElementNS(NS, 'g'); cone.innerHTML = `<polygon points="0,0 14,-38 26,-26" fill="#103d32" stroke="#c9a45e" stroke-width="1.5"/><circle cx="0" cy="0" r="3.5" fill="#7c3f37"/>`; svg.appendChild(cone);
-  let i = 0, drawn = 0, last = null;
+function playM1Animation(design, sw = 4.6) {
+  if (m1AnimId) cancelAnimationFrame(m1AnimId);
+  const svg = $('m1LessonSvg');
+  svg.innerHTML = '';
+  const pathEls = design.steps.map(d => {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', d);
+    p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#5a281e');
+    p.setAttribute('stroke-width', sw); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(p);
+    const len = p.getTotalLength() || 1;
+    p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
+    return { el: p, len };
+  });
+  const cone = document.createElementNS(NS, 'g');
+  cone.innerHTML = `<polygon points="0,0 14,-38 26,-26" fill="#103d32" stroke="#c9a45e" stroke-width="1.5"/><circle cx="0" cy="0" r="3.5" fill="#7c3f37"/>`;
+  svg.appendChild(cone);
+
+  let stepIndex = 0, drawnInStep = 0, lastTime = null;
   function tick(now) {
-    if (!last) last = now; const dt = (now - last) / 1000; last = now;
-    if (i >= pathEls.length) { $('stageLabel').textContent = `Completed all ${pathEls.length} steps!`; $('progressPct').textContent = '100%'; cone.style.display = 'none'; return; }
-    const speed = Number($('speed').value) || 0.3, cur = pathEls[i], px = Math.max(95, cur.len * 0.45) * speed;
-    drawn += px * dt; const prog = Math.min(1, drawn / cur.len); cur.el.style.strokeDashoffset = cur.len * (1 - prog);
-    try { const ptAt = cur.el.getPointAtLength(cur.len * prog); cone.setAttribute('transform', `translate(${ptAt.x.toFixed(1)}, ${ptAt.y.toFixed(1)})`); } catch (e) {}
-    $('stageLabel').textContent = `Step ${i + 1} of ${pathEls.length} — Drawing stroke...`; $('progressPct').textContent = `${Math.round(((i + prog) / pathEls.length) * 100)}%`;
-    if (prog >= 1) { i++; drawn = 0; }
-    mAnimId = requestAnimationFrame(tick);
+    if (!lastTime) lastTime = now;
+    const dt = (now - lastTime) / 1000; lastTime = now;
+    if (stepIndex >= pathEls.length) {
+      $('m1StageLabel').textContent = `Completed all ${pathEls.length} steps!`;
+      $('m1ProgressPct').textContent = '100%';
+      cone.style.display = 'none';
+      return;
+    }
+    const speed = Number($('m1Speed').value) || 0.3;
+    const current = pathEls[stepIndex];
+    drawnInStep += Math.max(95, current.len * 0.45) * speed * dt;
+    const progress = Math.min(1, drawnInStep / current.len);
+    current.el.style.strokeDashoffset = current.len * (1 - progress);
+    try {
+      const ptAt = current.el.getPointAtLength(current.len * progress);
+      cone.setAttribute('transform', `translate(${ptAt.x.toFixed(1)}, ${ptAt.y.toFixed(1)})`);
+    } catch (e) {}
+    $('m1StageLabel').textContent = `Step ${stepIndex + 1} of ${pathEls.length} — Drawing...`;
+    $('m1ProgressPct').textContent = `${Math.round(((stepIndex + progress) / pathEls.length) * 100)}%`;
+    if (progress >= 1) { stepIndex++; drawnInStep = 0; }
+    m1AnimId = requestAnimationFrame(tick);
   }
-  mAnimId = requestAnimationFrame(tick);
+  m1AnimId = requestAnimationFrame(tick);
 }
 
-document.querySelectorAll('[data-style]').forEach(btn => {
-  btn.onclick = () => { mStyle = btn.dataset.style; $('collectionTag').textContent = `AUTHENTIC ${mStyle.toUpperCase()} COLLECTION · 48 UNIQUE DESIGNS`; $('collectionName').textContent = `${mStyle} Mehendi`; renderMotifCollection(); showMotifSubView('collection'); };
+document.querySelectorAll('[data-m1style]').forEach(btn => {
+  btn.onclick = () => {
+    m1Style = btn.dataset.m1style;
+    $('m1CollectionTag').textContent = `AUTHENTIC ${m1Style.toUpperCase()} COLLECTION · 48 DESIGNS`;
+    $('m1CollectionName').textContent = `${m1Style} Mehendi`;
+    renderM1Collection();
+    navigateTo('m1CollectionView');
+  };
 });
-
-function backMotifStep() {
-  stopMotifAnim(); stopHarmoniumMusic();
-  if ($('lesson').style.display === 'block') showMotifSubView('collection');
-  else showMotifSubView('styles');
-}
-$('backStyles').onclick = backMotifStep;
-$('returnCollection').onclick = backMotifStep;
-$('returnBottomBtn').onclick = backMotifStep;
-$('replayBtn').onclick = () => { const sObj = buildStyleCatalog(mStyle); runMotifAnim(sObj[mCat][mIdx], sObj.strokeWidth); };
-$('speed').oninput = e => { $('speedValue').textContent = `${Number(e.target.value).toFixed(1)}×`; };
-$('nextDesignBtn').onclick = () => { const list = buildStyleCatalog(mStyle)[mCat]; openMotifLesson(mCat, (mIdx + 1) % list.length); };
+$('m1ReplayBtn').onclick = () => {
+  const s = M1_STYLE_DATA[m1Style];
+  playM1Animation(s[m1Cat][m1Idx], s.strokeWidth);
+};
+$('m1Speed').oninput = e => { $('m1SpeedVal').textContent = `${Number(e.target.value).toFixed(1)}×`; };
+$('m1MusicBtn').onclick = () => {
+  musicEnabled = !musicEnabled;
+  if (musicEnabled) startHarmoniumMusic();
+  else { stopHarmoniumMusic(); $('m1MusicBtn').textContent = '🔇 Harmonium: OFF'; $('m1MusicBtn').classList.add('muted'); }
+};
+$('m1NextBtn').onclick = () => {
+  const list = M1_STYLE_DATA[m1Style][m1Cat];
+  openM1Lesson(m1Cat, (m1Idx + 1) % list.length);
+};
 
 /* =========================================================
-   PART 3: DASHBOARD HUB CONTROLLER (TWO CONTAINERS)
+   MODULE 2: 24 FULL-HAND ALBUM (ALBUM.HTML LOGIC)
    ========================================================= */
-let activeHub = 'hub';
+const HAND_OUTLINE = `
+  M148 535 L148 432
+  C128 405 106 368 80 326
+  C66 304 82 282 102 296
+  C118 308 130 330 139 348
+  L137 212 C137 186 163 186 164 212 L168 292
+  L175 142 C176 114 203 114 204 142 L206 284
+  L217 118 C219 88 246 88 247 118 L246 284
+  L258 148 C260 120 285 122 284 150 L278 298
+  L294 210 C298 185 321 189 318 216 L298 362
+  C292 402 278 422 272 435 L272 535 Z
+`;
 
-function goDashboardHome() {
-  stopAlbAnim(); stopMotifAnim(); stopHarmoniumMusic();
-  activeHub = 'hub';
-  $('dashboardHub').style.display = 'grid';
-  $('hubHero').style.display = 'flex';
-  $('hubAlbumContainer').style.display = 'none';
-  $('hubMotifContainer').style.display = 'none';
-  $('hubHeaderBack').style.display = 'none';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+const WRIST_PRESETS = {
+  kanganJaal: [
+    { zoneLabel: 'Zone I · Wrist Kangan Cuff', subNote: 'Triple Kangan Borders', tip: 'Step 1: Draw triple-lined wrist kangan borders.', d: 'M148 436 L272 436 M148 446 L272 446 M148 484 L272 484 M148 494 L272 494' },
+    { zoneLabel: 'Zone I · Wrist Kangan Cuff', subNote: 'Dense Diamond Lattice', tip: 'Step 2: Fill the kangan cuff with tight criss-cross diamond jaali.', d: 'M152 446 L182 484 M182 446 L212 484 M212 446 L242 484 M242 446 L270 484 M182 446 L152 484 M212 446 L182 484 M242 446 L212 484 M270 446 L242 484' },
+    { zoneLabel: 'Zone I · Wrist Kangan Cuff', subNote: 'Top Scallop & Pearl Dots', tip: 'Step 3: Add scalloped bridal arches and pearl dots along the wrist edge.', d: `M148 436 Q163 424 179 436 Q194 424 210 436 Q225 424 241 436 Q256 424 272 436 ${circle(163,428,2)} ${circle(194,428,2)} ${circle(225,428,2)} ${circle(256,428,2)}` }
+  ],
+  jhumkaCuff: [
+    { zoneLabel: 'Zone I · Jhumka Wristlet', subNote: 'Embroidered Wrist Band', tip: 'Step 1: Outline the ornate wrist band with inner lattice.', d: 'M148 436 L272 436 M148 462 L272 462 M156 436 L186 462 M186 436 L216 462 M216 436 L246 462 M246 436 L270 462' },
+    { zoneLabel: 'Zone I · Jhumka Wristlet', subNote: 'Hanging Bridal Jhumkas', tip: 'Step 2: Suspend three miniature bridal jhumka bells with pearl drops.', d: `M165 486 Q180 464 195 486 Z M198 492 Q212 464 226 492 Z M230 486 Q245 464 260 486 Z M180 486 L180 504 M212 492 L212 512 M245 486 L245 504 ${circle(180,508,2.5)} ${circle(212,516,3)} ${circle(245,508,2.5)}` }
+  ],
+  arabicVineWrist: [
+    { zoneLabel: 'Zone I · Outer Wrist Rose', subNote: 'Bold Gulf Rose Anchor', tip: 'Step 1: Draw a bold 6-petal Gulf rose anchored at the outer wrist.', d: `${circle(172,448,8)} ${petalRing(172,448,8,28,6,0)} ${dotRing(172,448,34,10,2.2)}` }
+  ],
+  ottomanKilimWrist: [
+    { zoneLabel: 'Zone I · Anatolian Kilim Cuff', subNote: 'Geometric Diamond Chain', tip: 'Step 1: Weave linked Turkish kilim diamonds across the wrist cuff.', d: 'M148 438 L272 438 M148 486 L272 486 M154 462 L182 442 L210 462 L182 482 Z M210 462 L238 442 L266 462 L238 482 Z' },
+    { zoneLabel: 'Zone I · Anatolian Kilim Cuff', subNote: 'Nazar Pearl Centers', tip: 'Step 2: Place protective Nazar circle centers inside each diamond.', d: `${circle(182,462,6)} ${circle(238,462,6)} ${circle(182,462,2)} ${circle(238,462,2)}` }
+  ],
+  partyJewelryWrist: [
+    { zoneLabel: 'Zone I · Haathphool Bracelet', subNote: 'Draped Pearl Swags', tip: 'Step 1: Draw a delicate double-chain pearl bracelet at the wrist.', d: `M148 446 Q210 468 272 446 M148 456 Q210 478 272 456 ${circle(180,464,2.5)} ${circle(210,470,3.2)} ${circle(240,464,2.5)}` }
+  ]
+};
+
+const FINGER_PRESETS = {
+  heavyDulhanSleeves: [
+    { zoneLabel: 'Zone IV · Heavy Dulhan Fingers', subNote: 'Double Knuckle Choodi Rings', tip: 'Step 9: Draw double knuckle bangle rings across all five fingers and thumb.', d: 'M100 342 L122 328 M106 350 L128 336 M138 258 L165 258 M138 266 L165 266 M175 215 L204 215 M175 223 L204 223 M217 198 L246 198 M217 206 L246 206 M258 218 L283 218 M258 226 L283 226 M293 262 L315 262 M293 270 L315 270' },
+    { zoneLabel: 'Zone IV · Heavy Dulhan Fingers', subNote: 'Mid-Phalanx Rosettes', tip: 'Step 10: Fill the middle finger joints with miniature rosettes.', d: `${petalRing(151,240,3,9,6,0)} ${petalRing(190,190,3.5,10,6,0)} ${petalRing(232,170,3.5,11,6,0)} ${petalRing(271,192,3.5,10,6,0)} ${petalRing(305,244,3,8,6,0)}` },
+    { zoneLabel: 'Zone IV · Heavy Dulhan Fingers', subNote: 'Scalloped Lace & Alta Caps', tip: 'Step 11: Crown every finger and thumb with scalloped lace and alta caps.', d: 'M85 316 L106 303 M139 222 L163 222 M176 160 L203 160 M218 138 L246 138 M259 163 L283 163 M295 222 L317 222 M85 316 Q76 294 106 303 Z M139 222 Q150 188 163 222 Z M176 160 Q190 116 203 160 Z M218 138 Q232 90 246 138 Z M259 163 Q271 122 283 163 Z M295 222 Q306 188 317 222 Z' }
+  ],
+  khafifNetFingers: [
+    { zoneLabel: 'Zone IV · Pakistani Net Sleeves', subNote: 'Full-Length Finger Lattice', tip: 'Step 8: Fill all five fingers with crisp Pakistani diagonal lattice.', d: 'M139 222 L163 252 M163 222 L139 252 M176 162 L203 198 M203 162 L176 198 M218 140 L246 178 M246 140 L218 178 M259 165 L283 200 M283 165 L259 200 M295 224 L316 254 M316 224 L295 254' },
+    { zoneLabel: 'Zone IV · Pakistani Net Sleeves', subNote: 'Shaded Tip Crowns & Rings', tip: 'Step 9: Lock each finger sleeve with double ring bands and shaded tips.', d: 'M85 316 L106 303 M139 222 L163 222 M176 162 L203 162 M218 140 L246 140 M259 165 L283 165 M295 224 L317 224 M85 316 Q76 294 106 303 Z M139 222 Q150 188 163 222 Z M176 162 Q190 116 203 162 Z M218 140 Q232 90 246 140 Z M259 165 Q271 122 283 165 Z M295 224 Q306 188 317 224 Z' }
+  ],
+  arabicVineFingers: [
+    { zoneLabel: 'Zone IV · Arabic Finger Vines', subNote: 'Flowing Index & Middle Trails', tip: 'Step 7: Sweep bold Arabic leaf vines up the index and middle fingers.', d: 'M151 285 Q145 235 151 196 M190 278 Q196 205 189 128 M189 235 Q177 222 185 212 M191 182 Q202 168 193 158' },
+    { zoneLabel: 'Zone IV · Arabic Finger Vines', subNote: 'Ring, Pinky & Thumb Accents', tip: 'Step 8: Add minimalist Gulf blooms and leaves on ring, pinky & thumb.', d: `${petalRing(232,168,3,10,5,0)} ${petalRing(271,188,3,9,5,18)} M305 255 Q300 225 306 202 M116 342 Q96 318 88 298` }
+  ],
+  turkishTulipFingers: [
+    { zoneLabel: 'Zone IV · Ottoman Tulip Fingers', subNote: 'Iznik Tulip Motifs', tip: 'Step 8: Draw symmetrical Ottoman tulips along the fingers.', d: 'M151 248 Q142 225 147 202 Q151 212 155 202 Q160 225 151 248 M190 212 Q179 182 185 150 Q190 164 195 150 Q201 182 190 212 M232 195 Q220 162 227 128 Q232 142 237 128 Q244 162 232 195 M271 215 Q260 185 266 155 Q271 168 276 155 Q282 185 271 215' },
+    { zoneLabel: 'Zone IV · Ottoman Tulip Fingers', subNote: 'Seljuk Knuckle Bands', tip: 'Step 9: Frame the finger bases with geometric Ottoman bands and Nazar dots.', d: `M138 262 L165 262 M175 224 L204 224 M217 208 L246 208 M258 226 L283 226 M294 252 L316 252 ${circle(151,274,3)} ${circle(190,238,3.5)} ${circle(232,222,3.5)} ${circle(271,240,3.5)} ${circle(305,235,3)}` }
+  ]
+};
+
+function denseMandala(cx, cy, petals = 10) {
+  return [
+    { zoneLabel: 'Zone II · Central Palm Chakra', subNote: 'Center Bindu & Rings', tip: 'Draw center bindu and concentric rings.', d: `${circle(cx,cy,6)} ${circle(cx,cy,15)} ${circle(cx,cy,22)}` },
+    { zoneLabel: 'Zone II · Central Palm Chakra', subNote: `${petals}-Petal Lotus`, tip: `Draw ${petals} symmetric petals radiating from center.`, d: petalRing(cx, cy, 22, 42, petals, 0) },
+    { zoneLabel: 'Zone II · Central Palm Chakra', subNote: 'Scallop Lace & Dot Halo', tip: 'Enclose with border ring, scallops, and 20-dot pearl halo.', d: `${circle(cx,cy,45)} ${scallopRing(cx,cy,45,16,8)} ${dotRing(cx,cy,60,20,2.1)}` }
+  ];
 }
 
-$('openAlbumContainerBtn').onclick = () => {
-  activeHub = 'album';
-  $('dashboardHub').style.display = 'none';
-  $('hubHero').style.display = 'none';
-  $('hubMotifContainer').style.display = 'none';
-  $('hubAlbumContainer').style.display = 'block';
-  $('hubHeaderBack').style.display = 'inline-block';
-  renderAlbRows();
-  showAlbSubView('album');
-};
+const FULL_HAND_CATALOG = [
+  { id: 'ind-1', style: 'Indian', title: 'Indian Royal Dulhan Chakra Full-Hand', subtitle: 'Heavy Kangan Jaali + 10-Petal Mandala + Twin Kairi + Full Sleeves', coneTip: '0.6mm Fine Tip', time: '45 Mins', strokes: [...WRIST_PRESETS.kanganJaal, ...denseMandala(216, 362, 10), { zoneLabel: 'Zone III · Twin Kairi Crown', subNote: 'Twin Kairi & Lotus', tip: 'Draw twin kairi paisleys bridging to knuckles.', d: 'M168 312 C150 294 162 270 184 278 M264 312 C282 294 270 270 248 278 M216 296 Q204 276 216 262 Q228 276 216 296 Z' }, ...FINGER_PRESETS.heavyDulhanSleeves] },
+  { id: 'ind-2', style: 'Indian', title: 'Sacred Lotus & Jhumka Chandelier Hand', subtitle: 'Jhumka Wristlet + 3D Palm Lotus + Hanging Chandelier', coneTip: '0.6mm Fine Tip', time: '50 Mins', strokes: [...WRIST_PRESETS.jhumkaCuff, { zoneLabel: 'Zone II · Central Palm Lotus', subNote: 'Layered Palm Lotus', tip: 'Draw blooming lotus in center palm.', d: `M216 398 Q196 355 216 312 Q236 355 216 398 Z M206 396 Q172 362 182 325 M226 396 Q260 362 250 325 ${dotRing(216,365,56,18,2)}` }, ...FINGER_PRESETS.heavyDulhanSleeves] },
+  { id: 'ind-3', style: 'Indian', title: 'Mayur (Peacock) & Kalash Bridal Hand', subtitle: 'Kangan Base + Twin Peacocks + Ceremonial Kalash', coneTip: '0.6mm Fine Tip', time: '55 Mins', strokes: [...WRIST_PRESETS.kanganJaal, { zoneLabel: 'Zone II · Ceremonial Kalash', subNote: 'Kalash & Mango Leaves', tip: 'Draw wedding Kalash pot in center palm.', d: `M192 356 C174 378 178 412 198 422 L234 422 C254 412 258 378 240 356 Z M204 344 Q216 320 228 344 ${petalRing(216,388,5,16,8,0)}` }, ...FINGER_PRESETS.heavyDulhanSleeves] },
+  { id: 'ind-4', style: 'Indian', title: 'Rajasthani Mirror-Grid & Marigold Hand', subtitle: 'Kangan Cuff + Tilted Mirror Diamond + Genda Scallops', coneTip: '0.6mm Fine Tip', time: '45 Mins', strokes: [...WRIST_PRESETS.kanganJaal, { zoneLabel: 'Zone II · Mirror Diamond', subNote: 'Double Mirror Grid', tip: 'Outline tilted Rajasthani mirror diamond.', d: `M216 302 L274 362 L216 422 L158 362 Z M188 334 L244 390 M244 334 L188 390 ${petalRing(216,362,10,24,8,22)}` }, ...FINGER_PRESETS.heavyDulhanSleeves] },
 
-$('openMotifContainerBtn').onclick = () => {
-  activeHub = 'motif';
-  $('dashboardHub').style.display = 'none';
-  $('hubHero').style.display = 'none';
-  $('hubAlbumContainer').style.display = 'none';
-  $('hubMotifContainer').style.display = 'block';
-  $('hubHeaderBack').style.display = 'inline-block';
-  showMotifSubView('styles');
-};
+  { id: 'pak-1', style: 'Pakistani', title: 'Lahori Khafif Mehrab & Jaal Full-Hand', subtitle: 'Zardozi Cuff + Pointed Mughal Dome + Cutout Roses', coneTip: '0.5mm Ultra-Fine', time: '55 Mins', strokes: [...WRIST_PRESETS.kanganJaal, { zoneLabel: 'Zone II · Lahori Mehrab Dome', subNote: 'Mughal Dome & Cutout Rose', tip: 'Draw pointed Mughal dome with central rose cutout.', d: `M156 424 L156 346 Q156 296 216 268 Q276 296 276 346 L276 424 Z M172 325 L260 412 M260 325 L172 412 ${circle(216,352,18)} ${petalRing(216,352,6,17,8,0)}` }, ...FINGER_PRESETS.khafifNetFingers] },
+  { id: 'pak-2', style: 'Pakistani', title: 'Badshahi Onion Dome & Minaret Hand', subtitle: 'Jhumka Cuff + Grand Onion Dome + Side Minarets', coneTip: '0.5mm Ultra-Fine', time: '60 Mins', strokes: [...WRIST_PRESETS.jhumkaCuff, { zoneLabel: 'Zone II · Badshahi Dome', subNote: 'Onion Dome & Minarets', tip: 'Sketch Badshahi onion dome with flanking minarets.', d: `M174 424 L174 352 C174 316 198 302 216 278 C234 302 258 316 258 352 L258 424 Z M154 424 L154 326 L164 314 L174 326 M258 326 L268 314 L278 326 L278 424 ${petalRing(216,332,5,15,8,0)}` }, ...FINGER_PRESETS.khafifNetFingers] },
+  { id: 'pak-3', style: 'Pakistani', title: 'Peshawari Chadar Diagonal Carpet Hand', subtitle: 'Heavy Cuff + Full-Palm Diagonal Rose Carpet', coneTip: '0.5mm Ultra-Fine', time: '50 Mins', strokes: [...WRIST_PRESETS.kanganJaal, { zoneLabel: 'Zone II · Peshawari Chadar', subNote: 'Diagonal Lattice & Roses', tip: 'Lay diagonal chadar lattice with cutout roses.', d: `M152 305 L278 418 M278 305 L152 418 ${petalRing(194,342,5,15,8,0)} ${petalRing(242,386,5,15,8,22)}` }, ...FINGER_PRESETS.khafifNetFingers] },
+  { id: 'pak-4', style: 'Pakistani', title: 'Shahi Jharokha Balcony & Zardozi Hand', subtitle: 'Zardozi Cuff + Triple-Arch Balcony Window', coneTip: '0.5mm Ultra-Fine', time: '55 Mins', strokes: [...WRIST_PRESETS.kanganJaal, { zoneLabel: 'Zone II · Shahi Jharokha', subNote: 'Balcony Window & Pillars', tip: 'Draw rectangular Jharokha window with triple arches.', d: `M160 412 L160 318 L272 318 L272 412 Z M164 318 Q182 294 200 318 Q216 290 232 318 Q250 294 268 318 M198 318 L198 412 M234 318 L234 412 ${petalRing(179,365,3,10,6,0)} ${petalRing(253,365,3,10,6,0)}` }, ...FINGER_PRESETS.khafifNetFingers] },
 
-$('hubHeaderBack').onclick = () => {
-  if (activeHub === 'album') {
-    if ($('alb_studioView').style.display === 'block') backToAlbList();
-    else goDashboardHome();
-  } else if (activeHub === 'motif') {
-    if ($('lesson').style.display === 'block' || $('collection').style.display === 'block') backMotifStep();
-    else goDashboardHome();
+  { id: 'arb-1', style: 'Arabic', title: 'Khaleeji Bold Gulf Rose & Vine Hand', subtitle: 'Outer Wrist Rose + Diagonal S-Curve Trail', coneTip: '1.1mm Bold Cone', time: '25 Mins', strokes: [...WRIST_PRESETS.arabicVineWrist, { zoneLabel: 'Zone II · Central Gulf Rose', subNote: 'Bold 6-Petal Rose & Vine', tip: 'Draw bold 6-petal Khaleeji rose with sweeping S-curve leaves.', d: `${circle(218,365,10)} ${petalRing(218,365,10,36,6,18)} M152 475 C185 405 245 345 234 275 M184 405 C148 386 154 352 188 365 M228 325 C262 314 266 280 232 292` }, ...FINGER_PRESETS.arabicVineFingers] },
+  { id: 'arb-2', style: 'Arabic', title: 'Dubai Hibiscus & Fern Frond Full-Hand', subtitle: 'Bold Wrist Band + 5-Petal Hibiscus + Fern Fronds', coneTip: '1.1mm Bold Cone', time: '25 Mins', strokes: [{ zoneLabel: 'Zone I · Bold Arabic Cuff', subNote: 'Double Line & Dots', tip: 'Draw bold parallel Arabic wrist lines.', d: `M148 446 L272 446 M148 468 L272 468 ${circle(178,457,4)} ${circle(210,457,4)} ${circle(242,457,4)}` }, { zoneLabel: 'Zone II · Dubai Hibiscus', subNote: '5-Petal Hibiscus & Ferns', tip: 'Sketch large 5-petal hibiscus with fern fronds.', d: `${circle(215,368,9)} ${petalRing(215,368,9,44,5,18)} M165 425 Q215 345 268 282` }, ...FINGER_PRESETS.arabicVineFingers] },
+  { id: 'arb-3', style: 'Arabic', title: 'Emirati Oversized Paisley & Swirl Hand', subtitle: 'Spiral Wrist Anchor + Grand Kairi Paisley', coneTip: '1.1mm Bold Cone', time: '30 Mins', strokes: [{ zoneLabel: 'Zone I · Swirl Wristlet', subNote: 'Twin Bold Spirals', tip: 'Draw twin spirals on the wrist band.', d: `M148 455 L272 455 ${circle(182,455,12)} ${circle(238,455,12)}` }, { zoneLabel: 'Zone II · Oversized Gulf Paisley', subNote: 'Grand Kairi & Scrolls', tip: 'Draw oversized Arabian paisley sweeping across palm.', d: `M212 312 C258 326 268 392 212 422 C160 396 166 344 204 332 ${petalRing(210,378,5,18,6,0)}` }, ...FINGER_PRESETS.arabicVineFingers] },
+  { id: 'arb-4', style: 'Arabic', title: 'Bahraini Open-Mandala & Vine Hand', subtitle: 'Minimalist Cuff + Airy Bold Mandala + Vines', coneTip: '1.1mm Bold Cone', time: '25 Mins', strokes: [...WRIST_PRESETS.partyJewelryWrist, { zoneLabel: 'Zone II · Airy Emirati Mandala', subNote: 'Bold Negative-Space Petals', tip: 'Draw airy bold-outlined 8-petal Bahraini mandala.', d: `${circle(216,365,12)} ${petalRing(216,365,12,48,8,0)} ${dotRing(216,365,56,12,2.8)}` }, ...FINGER_PRESETS.arabicVineFingers] },
+
+  { id: 'tur-1', style: 'Turkish', title: 'Ottoman Seljuk Star & Iznik Tulip Hand', subtitle: 'Anatolian Kilim Cuff + 8-Point Seljuk Star + Tulips', coneTip: '0.8mm Precision Tip', time: '35 Mins', strokes: [...WRIST_PRESETS.ottomanKilimWrist, { zoneLabel: 'Zone II · Seljuk 8-Pointed Star', subNote: 'Geometric Star & Saz Leaves', tip: 'Construct 8-pointed Seljuk star in center palm.', d: `${pointedStarRing(216,365,24,50,8,0)} ${circle(216,365,16)} M168 336 Q142 305 162 278 Q180 302 168 336 M264 336 Q290 305 270 278 Q252 302 264 336` }, ...FINGER_PRESETS.turkishTulipFingers] },
+  { id: 'tur-2', style: 'Turkish', title: 'Topkapi Palace Ogee & Carnation Hand', subtitle: 'Kilim Cuff + Pointed Ottoman Ogee Medallion', coneTip: '0.8mm Precision Tip', time: '40 Mins', strokes: [...WRIST_PRESETS.ottomanKilimWrist, { zoneLabel: 'Zone II · Topkapi Ogee', subNote: 'Pointed Ogee & Rosette', tip: 'Draw pointed Ottoman ogee medallion with inner rosette.', d: `M216 298 Q268 332 268 365 Q268 398 216 430 Q164 398 164 365 Q164 332 216 298 Z ${petalRing(216,365,8,28,8,0)}` }, ...FINGER_PRESETS.turkishTulipFingers] },
+  { id: 'tur-3', style: 'Turkish', title: 'Turkish Nazar Evil-Eye Mandala Hand', subtitle: 'Geometric Cuff + Concentric Nazar Rings + Tulips', coneTip: '0.8mm Precision Tip', time: '35 Mins', strokes: [...WRIST_PRESETS.ottomanKilimWrist, { zoneLabel: 'Zone II · Nazar Mandala', subNote: 'Evil-Eye Rings & Sunburst', tip: 'Draw concentric Turkish Nazar eye circles.', d: `${circle(216,365,8)} ${circle(216,365,18)} ${circle(216,365,30)} ${petalRing(216,365,30,52,12,0)}` }, ...FINGER_PRESETS.turkishTulipFingers] },
+  { id: 'tur-4', style: 'Turkish', title: 'Bosphorus Tile & Crescent Sultanate Hand', subtitle: 'Kilim Cuff + Anatolian Tile Grid + Crescent & Star', coneTip: '0.8mm Precision Tip', time: '40 Mins', strokes: [...WRIST_PRESETS.ottomanKilimWrist, { zoneLabel: 'Zone II · Bosphorus Tile', subNote: 'Ceramic Tile & Crescent', tip: 'Frame Anatolian tile square crowned with crescent & star.', d: `M168 318 L264 318 L264 414 L168 414 Z M168 318 L264 414 M264 318 L168 414 ${circle(216,366,14)} M192 292 A26 26 0 1 0 240 292 A20 20 0 1 1 192 292 Z` }, ...FINGER_PRESETS.turkishTulipFingers] },
+
+  { id: 'brd-1', style: 'Bridal Special', title: 'Maharani Heavy Dulhan Full-Coverage Hand', subtitle: 'Triple Chooda Cuff + Grand Varmala Mandala + Full Jaali', coneTip: '0.6mm Bridal Tip', time: '65 Mins', strokes: [...WRIST_PRESETS.kanganJaal, ...denseMandala(216, 365, 12), { zoneLabel: 'Zone III · Full Upper Lattice', subNote: 'Bridal Chadar Mesh', tip: 'Fill upper palm with bridal lattice and scallops.', d: 'M152 302 L280 302 M162 276 L270 276 M165 276 L195 302 M195 276 L225 302 M225 276 L255 302 M195 276 L165 302 M225 276 L195 302 M255 276 L225 302' }, ...FINGER_PRESETS.heavyDulhanSleeves] },
+  { id: 'brd-2', style: 'Bridal Special', title: 'Royal Gajraj (Bridal Elephant) & Chandelier', subtitle: 'Jhumka Cuff + Ceremonial Elephant + Scalloped Canopy', coneTip: '0.6mm Bridal Tip', time: '60 Mins', strokes: [...WRIST_PRESETS.jhumkaCuff, { zoneLabel: 'Zone II · Royal Gajraj', subNote: 'Bridal Elephant & Canopy', tip: 'Sketch royal elephant with ornamental saddle cloth.', d: `M182 388 L182 356 Q212 336 254 352 L264 388 M190 388 L190 412 M254 388 L254 412 M182 362 Q160 368 158 346 ${petalRing(223,363,3,9,6,0)} M156 312 Q216 276 276 312` }, ...FINGER_PRESETS.heavyDulhanSleeves] },
+  { id: 'brd-3', style: 'Bridal Special', title: 'Shahi Doli (Bridal Palanquin) Full-Hand', subtitle: 'Kangan Cuff + Bridal Doli Palanquin + Hanging Tassels', coneTip: '0.6mm Bridal Tip', time: '65 Mins', strokes: [...WRIST_PRESETS.kanganJaal, { zoneLabel: 'Zone II · Shahi Doli', subNote: 'Palanquin & Tassels', tip: 'Draw bridal doli palanquin with domed roof.', d: `M152 344 L280 344 M182 344 Q216 306 250 344 Z M188 344 L188 398 L244 398 L244 344 ${petalRing(216,370,3,9,6,0)}` }, ...FINGER_PRESETS.heavyDulhanSleeves] },
+  { id: 'brd-4', style: 'Bridal Special', title: 'Dulhan Spiral-Carpet & Peacock Hand', subtitle: 'Kangan Cuff + Quad Bridal Spirals + Center Rosette', coneTip: '0.6mm Bridal Tip', time: '60 Mins', strokes: [...WRIST_PRESETS.kanganJaal, { zoneLabel: 'Zone II · Bridal Spiral Grid', subNote: 'Quad Spirals & Rosette', tip: 'Draw four dense rose spirals across the palm.', d: `${circle(188,338,16)} ${circle(244,338,16)} ${circle(188,392,16)} ${circle(244,392,16)} ${petalRing(216,365,4,14,8,0)}` }, ...FINGER_PRESETS.heavyDulhanSleeves] },
+
+  { id: 'prt-1', style: 'Party Special', title: 'Boho Chic Haathphool & Butterfly Hand', subtitle: 'Pearl Bracelet + Aesthetic Butterfly + Jewelry Chains', coneTip: '0.9mm Standard Tip', time: '18 Mins', strokes: [...WRIST_PRESETS.partyJewelryWrist, { zoneLabel: 'Zone II · Palm Butterfly', subNote: 'Butterfly & Chains', tip: 'Sketch butterfly linked to wrist and fingers.', d: 'M216 344 L216 384 M216 356 C186 326 166 346 186 370 C176 384 190 400 216 376 M216 356 C246 326 266 346 246 370 C256 384 242 400 216 376 M216 384 L210 446 M202 342 L190 278 M230 342 L232 278' }, ...FINGER_PRESETS.arabicVineFingers] },
+  { id: 'prt-2', style: 'Party Special', title: 'Minimalist Lotus & Moon-Star Party Hand', subtitle: 'Pearl Wristlet + Open Lotus + Crescent Moon', coneTip: '0.9mm Standard Tip', time: '20 Mins', strokes: [...WRIST_PRESETS.partyJewelryWrist, { zoneLabel: 'Zone II · Lotus & Moon', subNote: 'Crescent & Open Lotus', tip: 'Draw crescent moon cradling an open-line lotus.', d: `M186 322 A48 48 0 1 0 246 392 A38 38 0 1 1 186 322 Z M222 382 Q208 352 222 326 Q236 352 222 382 Z ${pointedStarRing(234,332,3,9,5,-18)}` }, ...FINGER_PRESETS.arabicVineFingers] },
+  { id: 'prt-3', style: 'Party Special', title: 'Boho Dreamcatcher & Feather Chain Hand', subtitle: 'Wrist Bracelet + Webbed Dreamcatcher + Feathers', coneTip: '0.9mm Standard Tip', time: '22 Mins', strokes: [...WRIST_PRESETS.partyJewelryWrist, { zoneLabel: 'Zone II · Boho Dreamcatcher', subNote: 'Dreamcatcher & Plumes', tip: 'Draw dreamcatcher hoop with hanging feather drops.', d: `${circle(216,352,32)} ${pointedStarRing(216,352,12,31,6,0)} M196 380 L196 412 M216 384 L216 422 M236 380 L236 412 ${circle(196,416,3)} ${circle(216,426,3.5)} ${circle(236,416,3)}` }, ...FINGER_PRESETS.turkishTulipFingers] },
+  { id: 'prt-4', style: 'Party Special', title: 'Dainty Daisy & Heart-Vine Party Hand', subtitle: 'Pearl Swag + Open Floral Heart + Daisy Chain', coneTip: '0.9mm Standard Tip', time: '18 Mins', strokes: [...WRIST_PRESETS.partyJewelryWrist, { zoneLabel: 'Zone II · Open Floral Heart', subNote: 'Heart & Center Daisy', tip: 'Draw open heart outline with central daisy.', d: `M216 404 C172 374 162 326 194 320 C208 318 216 330 216 335 C216 330 224 318 238 320 C270 326 260 374 216 404 Z ${petalRing(216,362,5,16,6,0)}` }, ...FINGER_PRESETS.arabicVineFingers] }
+];
+
+function buildRealAiShowcaseUri(design) {
+  const allStrokes = design.strokes.map(s => s.d).join(' ');
+  const sw = design.style === 'Arabic' ? '3.5' : '2.6';
+  const hasAlta = design.style === 'Indian' || design.style === 'Pakistani' || design.style === 'Bridal Special';
+  const altaFill = hasAlta ? `<g fill="#4c160d" opacity="0.88"><path d="M85 316 Q76 294 106 303 Z"/><path d="M139 222 Q150 188 163 222 Z"/><path d="M176 160 Q190 116 203 160 Z"/><path d="M218 138 Q232 90 246 138 Z"/><path d="M259 163 Q271 122 283 163 Z"/><path d="M295 222 Q306 188 317 222 Z"/></g>` : '';
+  const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="560" viewBox="35 65 340 490">
+    <defs>
+      <radialGradient id="sBg" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="#fbf3e6"/><stop offset="65%" stop-color="#e7d4b7"/><stop offset="100%" stop-color="#cbb18c"/></radialGradient>
+      <linearGradient id="wSkin" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#eab991"/><stop offset="50%" stop-color="#d89d72"/><stop offset="100%" stop-color="#bc7d54"/></linearGradient>
+    </defs>
+    <rect x="35" y="65" width="340" height="490" fill="url(#sBg)"/>
+    <path d="${HAND_OUTLINE}" fill="url(#wSkin)" stroke="#b3744c" stroke-width="1.8"/>
+    <path d="${allStrokes}" stroke="#4c160d" fill="none" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" opacity="0.94"/>
+    ${altaFill}
+    <rect x="142" y="498" width="136" height="15" rx="7" fill="#d4af61" stroke="#8a6422" stroke-width="1.5"/>
+  </svg>`;
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svgStr);
+}
+
+const M2_FILTERS = ['All', 'Indian', 'Pakistani', 'Arabic', 'Turkish', 'Bridal Special', 'Party Special'];
+let m2Filter = 'All', m2List = [...FULL_HAND_CATALOG], m2Idx = 0, m2Mode = 'showcase';
+
+function renderM2Filters() {
+  const bar = $('m2FilterBar');
+  bar.innerHTML = '';
+  M2_FILTERS.forEach(st => {
+    const count = st === 'All' ? FULL_HAND_CATALOG.length : FULL_HAND_CATALOG.filter(d => d.style === st).length;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'filter-pill' + (m2Filter === st ? ' active' : '');
+    btn.textContent = `${st} (${count})`;
+    btn.onclick = () => { m2Filter = st; renderM2Filters(); renderM2AlbumGrid(); };
+    bar.appendChild(btn);
+  });
+}
+
+function renderM2AlbumGrid() {
+  const grid = $('m2AlbumGrid');
+  grid.innerHTML = '';
+  m2List = m2Filter === 'All' ? [...FULL_HAND_CATALOG] : FULL_HAND_CATALOG.filter(d => d.style === m2Filter);
+  $('m2CountBadge').textContent = `${m2List.length} Full Hands`;
+
+  m2List.forEach((design, idx) => {
+    const aiUri = buildRealAiShowcaseUri(design);
+    const allPaths = design.strokes.map(s => s.d).join(' ');
+    const sw = design.style === 'Arabic' ? '3.3' : '2.5';
+    const bpSvg = `<svg viewBox="45 78 330 470" xmlns="${NS}"><path d="${HAND_OUTLINE}" fill="#f9efe0" stroke="#cbb494" stroke-width="2.2"/><path d="${allPaths}" fill="none" stroke="#5a281e" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'album-card';
+    card.innerHTML = `
+      <div class="album-visual-split">
+        <span class="album-badge">${design.style.toUpperCase()}</span>
+        <div class="visual-half"><img src="${aiUri}" alt="${design.title}"><span class="half-tag">📷 AI Look</span></div>
+        <div class="visual-half">${bpSvg}<span class="half-tag bp">📐 Blueprint</span></div>
+      </div>
+      <div class="album-body">
+        <strong>${design.title}</strong>
+        <span>${design.subtitle}</span>
+        <small>Open AI Look, Blueprint & Step-by-Step →</small>
+      </div>
+    `;
+    card.onclick = () => openM2Studio(idx, 'showcase');
+    grid.appendChild(card);
+  });
+}
+
+function openM2Studio(idx, mode = 'showcase') {
+  m2Idx = idx;
+  const design = m2List[idx];
+  $('m2StudioTag').textContent = `${design.style.toUpperCase()} FULL-HAND ALBUM · ${idx + 1} OF ${m2List.length}`;
+  $('m2StudioHeading').textContent = design.title;
+  $('m2HudCone').textContent = `✒ ${design.coneTip}`;
+  $('m2HudTime').textContent = `⏱ ${design.time} · ${design.style}`;
+  $('m2ShowcaseCap').textContent = `📷 ${design.title}`;
+  $('m2RealImg').src = buildRealAiShowcaseUri(design);
+  navigateTo('m2StudioView');
+  setM2Mode(mode);
+}
+
+function setM2Mode(mode) {
+  if (m2AnimId) { cancelAnimationFrame(m2AnimId); m2AnimId = null; }
+  m2Mode = mode;
+  const design = m2List[m2Idx];
+  $('m2TabShowcase').classList.toggle('active', mode === 'showcase');
+  $('m2TabBlueprint').classList.toggle('active', mode === 'blueprint');
+  $('m2TabAnimate').classList.toggle('active', mode === 'animate');
+
+  if (mode === 'showcase') {
+    $('m2ShowcaseBox').style.display = 'flex';
+    $('m2FullHandSvg').style.display = 'none';
+    $('m2StageLabel').textContent = '1. Real AI Henna Showcase';
+    $('m2HudZone').textContent = `${design.style} Full-Hand Look`;
+    $('m2HudSub').textContent = design.subtitle;
+    $('m2TipText').textContent = 'Inspect the full-hand stain look first, then switch to Blueprint or Step-by-Step.';
+    $('m2ProgressPct').textContent = 'REAL LOOK';
+  } else if (mode === 'blueprint') {
+    $('m2ShowcaseBox').style.display = 'none';
+    $('m2FullHandSvg').style.display = 'block';
+    $('m2StageLabel').textContent = '2. Full-Hand Architectural Blueprint';
+    $('m2HudZone').textContent = '4-Zone Anatomical Blueprint';
+    $('m2HudSub').textContent = 'Wrist Cuff → Palm Center → Upper Connectors → Fingers';
+    $('m2TipText').textContent = 'Complete anatomical blueprint with every motif mapped inside the hand.';
+    $('m2ProgressPct').textContent = 'BLUEPRINT';
+    renderM2Blueprint(design);
   } else {
-    goDashboardHome();
+    $('m2ShowcaseBox').style.display = 'none';
+    $('m2FullHandSvg').style.display = 'block';
+    playM2Animation(design);
   }
-};
+}
 
-goDashboardHome();
+function renderM2Blueprint(design) {
+  const svg = $('m2FullHandSvg');
+  svg.innerHTML = '';
+  const sw = design.style === 'Arabic' ? '3.5' : '2.7';
+  const hand = document.createElementNS(NS, 'path');
+  hand.setAttribute('d', HAND_OUTLINE); hand.setAttribute('fill', '#f9efe0'); hand.setAttribute('stroke', '#cbb494'); hand.setAttribute('stroke-width', '2.5');
+  svg.appendChild(hand);
+  design.strokes.forEach(s => {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', s.d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#5a281e');
+    p.setAttribute('stroke-width', sw); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(p);
+  });
+}
+
+function playM2Animation(design) {
+  if (m2AnimId) cancelAnimationFrame(m2AnimId);
+  const svg = $('m2FullHandSvg');
+  svg.innerHTML = '';
+  const sw = design.style === 'Arabic' ? '3.5' : '2.7';
+  const hand = document.createElementNS(NS, 'path');
+  hand.setAttribute('d', HAND_OUTLINE); hand.setAttribute('fill', '#f9efe0'); hand.setAttribute('stroke', '#cbb494'); hand.setAttribute('stroke-width', '2.5');
+  svg.appendChild(hand);
+
+  const pathEls = design.strokes.map(s => {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', s.d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#5a281e');
+    p.setAttribute('stroke-width', sw); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(p);
+    const len = p.getTotalLength() || 1;
+    p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
+    return { el: p, len, zoneLabel: s.zoneLabel, subNote: s.subNote, tip: s.tip };
+  });
+
+  const cone = document.createElementNS(NS, 'g');
+  cone.innerHTML = `<polygon points="0,0 13,-34 24,-23" fill="#103d32" stroke="#c9a45e" stroke-width="1.5"/><circle cx="0" cy="0" r="3.2" fill="#7c3f37"/>`;
+  svg.appendChild(cone);
+
+  let stepIndex = 0, drawnInStep = 0, lastTime = null;
+  function tick(now) {
+    if (!lastTime) lastTime = now;
+    const dt = (now - lastTime) / 1000; lastTime = now;
+    if (stepIndex >= pathEls.length) {
+      $('m2StageLabel').textContent = `Completed all ${pathEls.length} steps!`;
+      $('m2HudZone').textContent = 'Full-Hand Architecture Complete';
+      $('m2TipText').textContent = 'Full-hand design complete! Click Next Full Design → to continue.';
+      $('m2ProgressPct').textContent = '100%';
+      cone.style.display = 'none';
+      return;
+    }
+    const speed = Number($('m2Speed').value) || 0.3;
+    const current = pathEls[stepIndex];
+    drawnInStep += Math.max(95, current.len * 0.45) * speed * dt;
+    $('m2HudZone').textContent = current.zoneLabel;
+    $('m2HudSub').textContent = current.subNote;
+    $('m2TipText').textContent = current.tip;
+    const progress = Math.min(1, drawnInStep / current.len);
+    current.el.style.strokeDashoffset = current.len * (1 - progress);
+    try {
+      const ptAt = current.el.getPointAtLength(current.len * progress);
+      cone.setAttribute('transform', `translate(${ptAt.x.toFixed(1)}, ${ptAt.y.toFixed(1)})`);
+    } catch (e) {}
+    $('m2StageLabel').textContent = `Step ${stepIndex + 1} of ${pathEls.length} — Drawing...`;
+    $('m2ProgressPct').textContent = `${Math.round(((stepIndex + progress) / pathEls.length) * 100)}%`;
+    if (progress >= 1) { stepIndex++; drawnInStep = 0; }
+    m2AnimId = requestAnimationFrame(tick);
+  }
+  m2AnimId = requestAnimationFrame(tick);
+}
+
+$('m2TabShowcase').onclick = () => setM2Mode('showcase');
+$('m2TabBlueprint').onclick = () => setM2Mode('blueprint');
+$('m2TabAnimate').onclick = () => setM2Mode('animate');
+$('m2JumpBpBtn').onclick = () => setM2Mode('blueprint');
+$('m2ReplayBtn').onclick = () => setM2Mode('animate');
+$('m2Speed').oninput = e => { $('m2SpeedVal').textContent = `${Number(e.target.value).toFixed(1)}×`; };
+$('m2NextBtn').onclick = () => openM2Studio((m2Idx + 1) % m2List.length, m2Mode);
+
+/* Initialize Module 2 Album Data & Start on Unified Dashboard */
+renderM2Filters();
+renderM2AlbumGrid();
+navigateTo('dashboardView');
 </script>
 </body>
 </html>
